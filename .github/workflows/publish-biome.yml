@@ -1,0 +1,110 @@
+name: Biome npm package
+
+on:
+  pull_request:
+    paths:
+      - 'packages/biome-jsdoc/**'
+      - 'playground/jsdoc-lint/**'
+      - 'skills/jsdoc-standarts/**'
+      - '.github/workflows/publish-biome.yml'
+  push:
+    branches: [main]
+    tags: ['biome-jsdoc-v*']
+    paths:
+      - 'packages/biome-jsdoc/**'
+      - 'playground/jsdoc-lint/**'
+      - 'skills/jsdoc-standarts/**'
+      - '.github/workflows/publish-biome.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container:
+      image: node:24-bookworm
+      options: --cpus 0.5 --memory 512m --memory-swap 512m --pids-limit 64
+    env:
+      RAYON_NUM_THREADS: '1'
+      TOKIO_WORKER_THREADS: '1'
+    outputs:
+      sha256: ${{ steps.archive.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pack the public profile
+        id: archive
+        working-directory: packages/biome-jsdoc
+        run: |
+          name=$(node -p 'require("./package.json").name')
+          version=$(node -p 'require("./package.json").version')
+          [[ "$name" == '@gromlab/biome-jsdoc' && "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            [[ "$GITHUB_REF_NAME" == "biome-jsdoc-v$version" ]] || { echo 'Тег не соответствует версии пакета.' >&2; exit 1; }
+          fi
+          out="$GITHUB_WORKSPACE/dist"
+          mkdir -p "$out"
+          npm pack --ignore-scripts --pack-destination "$out"
+          archive="$out/gromlab-biome-jsdoc-$version.tgz"
+          diff -u <(printf '%s\n' package/{README.md,jsdoc.js,jsdoc.json,package.json} | LC_ALL=C sort) \
+                  <(tar -tzf "$archive" | LC_ALL=C sort)
+          echo "sha256=$(sha256sum "$archive" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Install the pinned CLI for tests
+        working-directory: playground/jsdoc-lint
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install only the tarball in a clean consumer and check its public entry
+        run: |
+          consumer=$(mktemp -d)
+          cd "$consumer"
+          printf '{"name":"jsdoc-consumer","private":true}\n' > package.json
+          npm install --offline --ignore-scripts --no-audit --no-fund --no-package-lock "$GITHUB_WORKSPACE"/dist/*.tgz
+          test ! -L node_modules/@gromlab/biome-jsdoc
+          node -e "require('node:assert/strict').equal(require.resolve('@gromlab/biome-jsdoc'), require('node:path').resolve('node_modules/@gromlab/biome-jsdoc/jsdoc.json'))"
+          echo "JSDOC_TEST_PROJECT=$consumer" >> "$GITHUB_ENV"
+      - name: Check passing and failing examples using the installed package
+        run: |
+          unset BIOME_BINARY
+          export JSDOC_TEST_CLI="$GITHUB_WORKSPACE/playground/jsdoc-lint/node_modules/@biomejs/cli-linux-x64/biome"
+          timeout --kill-after=2s 45s node --test --test-concurrency=1 playground/jsdoc-lint/biome.test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: biome-jsdoc-package
+          path: dist/*.tgz
+          if-no-files-found: error
+
+  publish:
+    needs: pack
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/biome-jsdoc-v') && github.ref_name != 'biome-jsdoc-v0.1.0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: biome-jsdoc-package
+          path: dist
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.x'
+          package-manager-cache: false
+      - name: Publish the verified tarball using npm Trusted Publishing
+        env:
+          VERIFIED_SHA256: ${{ needs.pack.outputs.sha256 }}
+        run: |
+          archives=(dist/*.tgz)
+          [[ ${#archives[@]} == 1 && -f "${archives[0]}" ]]
+          printf '%s  %s\n' "$VERIFIED_SHA256" "${archives[0]}" | sha256sum --check -
+          # Первый выпуск создаёт владелец пакета, а не CI.
+          npm view @gromlab/biome-jsdoc name --registry=https://registry.npmjs.org/
+          npm publish "${archives[0]}" --access public --provenance --ignore-scripts --registry=https://registry.npmjs.org/

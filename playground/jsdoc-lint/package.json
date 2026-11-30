@@ -1,0 +1,13 @@
+{
+  "name": "jsdoc-lint-playground",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "bash ../../scripts/run-jsdoc-check.sh file"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "https://pkg.pr.new/biomejs/biome/@biomejs/biome@426c33de575da7ce7f4588727b9367125dfa6827",
+    "@types/react": "19.2.18",
+    "react": "19.2.8"
+  }
+}

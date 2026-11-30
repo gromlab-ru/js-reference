@@ -27,7 +27,7 @@ React SPA, а `nextjs-reference` — с правилами Next.js App Router и
 из `ts-extras` и готовый профиль Biome для форматирования и линта.
 В [порядке ревью](skills/ts-standarts/reference/review.md) показано, как проверить изменение на месте вызова
 и обосновать замечание.
-Для ручной проверки открой [плейграунд с двумя примерами](./%20playground/ts-standarts/README.md) как отдельный проект.
+Для ручной проверки открой [плейграунд с двумя примерами](playground/ts-standarts/README.md) как отдельный проект.
 
 ### Зависимости
 
@@ -58,8 +58,10 @@ npx skills add gromlab-ru/js-reference --skill ts-styleguide
 
 Правила JSDoc для констант, функций, объектов, интерфейсов, перечислений, классов и объявлений `type` в TypeScript,
 а также для React-компонентов в TSX.
-Шаблоны и примеры помогают объяснить смысл значений, условия создания экземпляра и результат вызова без пересказа реализации.
-Включает профиль Biome с подключённым плагином для проверки формы JSDoc и порядок ревью для проверки его смысла.
+В [SKILL.md](skills/jsdoc-standarts/SKILL.md) собраны правила и примеры для объявлений, шагов реализации и отдельных значений.
+[Профиль Biome](packages/biome-jsdoc/README.md) поставляется отдельным npm-пакетом `@gromlab/biome-jsdoc`.
+В скилле есть [пример подключения](skills/jsdoc-standarts/assets/biome/biome.example.json), но нет исходников плагина.
+[Плейграунд](playground/jsdoc-lint/README.md) содержит примеры замечаний и тесты.
 
 ### Зависимости
 
@@ -70,6 +72,33 @@ npx skills add gromlab-ru/js-reference --skill ts-styleguide
 ```bash
 npx skills add gromlab-ru/js-reference --skill jsdoc-standarts
 ```
+
+## Выпуск npm-пакета
+
+Исходники `@gromlab/biome-jsdoc` находятся в `packages/biome-jsdoc/`. Транспиляции нет: сборка — это `npm pack`
+из каталога пакета. [Процесс CI](.github/workflows/publish-biome.yml) сверяет состав архива, устанавливает его
+в чистый проект и проверяет `extends` по имени пакета на примерах с нарушениями и без. Архив `.tgz` доступен
+в артефакте `biome-jsdoc-package` только после успешных проверок.
+
+**Первый выпуск (`0.1.0`) — вручную.** После слияния в `main` скачай артефакт успешного запуска для нужного коммита
+и извлеки из него `.tgz`. Из корня репозитория опубликуй именно скачанный архив, не пересобирая его:
+
+```sh
+npm publish ./gromlab-biome-jsdoc-0.1.0.tgz --access public --ignore-scripts --registry=https://registry.npmjs.org/
+```
+
+Для этой команды можно использовать локальный `.npmrc` с правом публикации в область `@gromlab`.
+Файлы `.npmrc` игнорируются Git; не добавляй токен в репозиторий или в артефакт. После первого выпуска удали или
+отзови временный токен, если он больше не нужен.
+
+**Последующие выпуски — из GitHub Actions без npm-токена.** В настройках пакета на npm добавь Trusted Publisher:
+GitHub Actions, владелец `gromlab-ru`, репозиторий `js-reference`, файл `publish-biome.yml`, окружение `npm`.
+В GitHub настрой окружение `npm` и ограничь создание релизных тегов доверенными участниками.
+
+Измени `version` в `packages/biome-jsdoc/package.json` и влей изменение в `main`. Затем поставь на этот коммит тег `biome-jsdoc-v<версия>` и отправь его в GitHub
+(например, `biome-jsdoc-v0.1.1`). Только push такого тега разрешает публикацию. Версия должна совпадать с тегом.
+CI сверит SHA-256 и отправит проверенный `.tgz` в npm без повторной упаковки. Pull request, push в `main`, ручной
+запуск workflow и тег первого выпуска публикацию не выполняют.
 
 ## tsx-styleguide
 

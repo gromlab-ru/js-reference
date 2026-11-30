@@ -1,4 +1,6 @@
 .playwright-mcp
 node_modules/
+.npmrc
+*.tgz
 /.agents/skills/
 /.claude/skills/

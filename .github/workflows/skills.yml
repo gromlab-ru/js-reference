@@ -23,3 +23,5 @@ jobs:
         run: npm run check:skills
       - name: Test skill checks
         run: npm run test:skills
+      - name: Test TypeScript Biome profile
+        run: npm run test:ts-biome

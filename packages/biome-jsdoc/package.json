@@ -1,0 +1,22 @@
+{
+  "name": "@gromlab/biome-jsdoc",
+  "version": "0.1.0",
+  "description": "Профиль Biome для проверки JSDoc в TypeScript и TSX по правилам jsdoc-standarts",
+  "type": "module",
+  "exports": {
+    ".": "./jsdoc.json"
+  },
+  "files": [
+    "jsdoc.json",
+    "jsdoc.js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gromlab-ru/js-reference.git",
+    "directory": "packages/biome-jsdoc"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

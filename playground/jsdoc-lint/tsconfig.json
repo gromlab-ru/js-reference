@@ -4,7 +4,8 @@
     "noEmit": true,
     "target": "ES2022",
     "module": "NodeNext",
+    "jsx": "react-jsx",
     "types": []
   },
-  "include": ["examples/**/*.ts"]
+  "include": ["examples"]
 }

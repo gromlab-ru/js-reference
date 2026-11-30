@@ -1,0 +1,24 @@
+interface BadgeProps {
+  /** Имя получателя на этикетке. */
+  name: string
+  priority: number
+}
+
+/**
+ * Показывает этикетку получателя с номером очереди.
+ *
+ * `priority`: место получателя в очереди на выдачу.
+ */
+export function Badge({ name: recipient, priority }: BadgeProps) {
+  return <span>{priority}: {recipient}</span>
+}
+
+// Предыдущий тип не соседний: у следующего компонента нужны оба абзаца.
+/**
+ * Показывает получателя в очереди без оформления этикетки.
+ *
+ * `name`: имя получателя для оператора.
+ *
+ * `priority`: место в очереди на выдачу.
+ */
+export const QueueRow = ({ name, priority }: BadgeProps) => <li>{priority}: {name}</li>

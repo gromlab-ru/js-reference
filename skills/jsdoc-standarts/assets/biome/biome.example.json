@@ -1,0 +1,3 @@
+{
+  "extends": ["@gromlab/biome-jsdoc"]
+}

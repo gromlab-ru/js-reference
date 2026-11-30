@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url'
 
 const skill = fileURLToPath(new URL('../../skills/ts-standarts/', import.meta.url))
 const cli = fileURLToPath(import.meta.resolve('@biomejs/biome/bin/biome'))
+// Тесты используют свою сборку. Не передаём npm-обёртке путь, по которому она может запустить себя.
+if (process.env.BIOME_BINARY) throw new Error('Для тестов профиля TypeScript сними BIOME_BINARY.')
 
 // Приложение получает только поставляемые ресурсы по инструкции из assets/biome.
 function consumer(t, files, config = {}) {

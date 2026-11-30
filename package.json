@@ -4,10 +4,10 @@
   "type": "module",
   "scripts": {
     "check:skills": "node scripts/check-skills.mjs",
-    "test:jsdoc-biome": "node --test skills/jsdoc-standarts/tests/biome.test.mjs",
-    "test:ts-biome": "node --test \"./ playground/ts-standarts/biome.test.mjs\"",
-    "test:ts-upstream": "node \"./ playground/ts-standarts/compare-upstream.mjs\"",
-    "test:skills": "node --test scripts/*.test.mjs \"./ playground/ts-standarts/biome.test.mjs\""
+    "test:jsdoc-biome": "bash scripts/run-jsdoc-check.sh suite",
+    "test:ts-biome": "node --test playground/ts-standarts/biome.test.mjs",
+    "test:ts-upstream": "node playground/ts-standarts/compare-upstream.mjs",
+    "test:skills": "node --test scripts/*.test.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
