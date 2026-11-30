@@ -67,7 +67,16 @@ jobs:
           printf '{"name":"jsdoc-consumer","private":true}\n' > package.json
           npm install --offline --ignore-scripts --no-audit --no-fund --no-package-lock "$GITHUB_WORKSPACE"/dist/*.tgz
           test ! -L node_modules/@gromlab/biome-jsdoc
-          node -e "require('node:assert/strict').equal(require.resolve('@gromlab/biome-jsdoc'), require('node:path').resolve('node_modules/@gromlab/biome-jsdoc/jsdoc.json'))"
+          node --input-type=commonjs <<'NODE'
+          const assert = require('node:assert/strict')
+          const fs = require('node:fs')
+          const path = require('node:path')
+          const dir = path.resolve('node_modules/@gromlab/biome-jsdoc')
+          assert.equal(require.resolve('@gromlab/biome-jsdoc'), path.join(dir, 'jsdoc.json'))
+          const { description } = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'))
+          assert.ok(typeof description === 'string' && description.trim(), 'В npm-пакете нет краткого описания')
+          assert.ok(fs.readFileSync(path.join(dir, 'README.md'), 'utf8').trim(), 'README.md в npm-пакете пуст')
+          NODE
           echo "JSDOC_TEST_PROJECT=$consumer" >> "$GITHUB_ENV"
       - name: Check passing and failing examples using the installed package
         run: |
