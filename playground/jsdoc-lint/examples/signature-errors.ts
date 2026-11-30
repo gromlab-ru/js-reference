@@ -48,7 +48,10 @@ export const orderLabel = (order: 'asc' | 'desc') => order === 'asc' ? 'Ранн
  *
  * `options.start`: первая минута.
  */
-export function readStart(options: { start: number }) {
+export function readStart(options: {
+  /** Начало периода в минутах от начала смены. */
+  start: number
+}) {
   const { start } = options
   return start
 }
@@ -59,7 +62,10 @@ export function readStart(options: { start: number }) {
  *
  * `range[0]`: начало периода.
  */
-export const startOf = ({ range: [start] }: { range: [number, number] }) => start
+export const startOf = ({ range: [start] }: {
+  /** Начало и конец периода в минутах от начала смены. */
+  range: [number, number]
+}) => start
 
 // Ожидается: 1.6.2
 /**
@@ -69,7 +75,10 @@ export const startOf = ({ range: [start] }: { range: [number, number] }) => star
  *
  * `id`: номер заявки.
  */
-export const requestKey = (prefix: string, { id }: { id: string }) => prefix + id
+export const requestKey = (prefix: string, { id }: {
+  /** Идентификатор заявки в журнале. */
+  id: string
+}) => prefix + id
 
 // Ожидается: 1.6.3
 /**
@@ -77,7 +86,10 @@ export const requestKey = (prefix: string, { id }: { id: string }) => prefix + i
  *
  * `localId`: номер получателя.
  */
-export const recipient = ({ id: localId }: { id: number }) => localId
+export const recipient = ({ id: localId }: {
+  /** Номер получателя на этикетке. */
+  id: number
+}) => localId
 
 // Ожидается: 1.6.4
 /**

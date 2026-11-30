@@ -37,7 +37,12 @@ export function history(entries: number[], order?: 'asc' | 'desc') {
  * `arg2[0]`: `limit` — сколько заявок можно показать.
  */
 export function select(
-  { entries: times, range: [from, to] }: { entries: number[]; range: [number, number] },
+  { entries: times, range: [from, to] }: {
+    /** Отметки времени поступления заявок. */
+    entries: number[]
+    /** Границы периода в минутах от начала смены. */
+    range: [number, number]
+  },
   [limit]: readonly [maxItems: number]
 ) {
   return times.filter(time => from <= time && time < to).slice(0, limit)
@@ -48,7 +53,12 @@ export function select(
  *
  * `schedule`: отметки поступлений и минута закрытия.
  */
-export function countBeforeClose(schedule: { times: number[]; close: number }) {
+export function countBeforeClose(schedule: {
+  /** Отметки времени поступления заявок. */
+  times: number[]
+  /** Минута закрытия с начала смены. */
+  close: number
+}) {
   const { times, close } = schedule
   let count = 0
   /**
@@ -77,5 +87,5 @@ export class Route {
   direction: 'out' | 'back' = 'out'
 }
 
-// Отсутствие JSDoc само по себе не ошибка плагина.
+// Плагин не требует JSDoc у функции.
 export const twice = (n: number) => 2 * n

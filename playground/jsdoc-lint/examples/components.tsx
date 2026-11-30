@@ -1,6 +1,7 @@
 interface BadgeProps {
   /** Имя получателя на этикетке. */
   name: string
+  // Ожидается: 3.1.1
   priority: number
 }
 

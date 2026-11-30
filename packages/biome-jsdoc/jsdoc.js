@@ -32,9 +32,13 @@ function summary(line) {
 // Разбор используется и для соседнего типа, но замечания там выдаются только при обходе самого объявления.
 function readBlock(owner, field = false, check = true) {
   const found = preceding(owner)
-  if (!found) return
+  if (!found || /^\/\*\*[\s*]*@(?:license|preserve|file(?:overview)?|module)\b/u.test(found.doc.text)) {
+    if (check && owner.kind === 'TS_PROPERTY_SIGNATURE_TYPE_MEMBER' && owner.name) {
+      registerDiagnostic(owner.name, 'error', '[JSDOC-3.1.1] Добавь JSDoc над полем.')
+    }
+    return
+  }
   const { doc, detached } = found
-  if (/^\/\*\*[\s*]*@(?:license|preserve|file(?:overview)?|module)\b/u.test(doc.text)) return
   const rows = doc.text.slice(3, -2).split(/\r\n?|\n/)
   const block = { doc, seen: new Set(), lines: [], multi: rows.length > 1 }
   if (detached) {

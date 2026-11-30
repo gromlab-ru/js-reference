@@ -45,6 +45,11 @@ export interface Changes {
   side: 'left' | 'right'
 }
 
+export type QueueSettings = {
+  // Ожидается: 3.1.1
+  limit: number
+}
+
 export function remaining(count: number) {
   // Ожидается: 2.2
   /** После закрытия ничего не выдаём. */

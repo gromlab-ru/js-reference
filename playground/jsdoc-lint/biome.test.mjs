@@ -41,7 +41,7 @@ function lint(t, files, { standalone = false, check = false } = {}) {
     rule: d.category === 'plugin' ? d.message.match(/^\[JSDOC-([\d.]+)\]/)?.[1] ?? d.message : d.category }))
 }
 
-test('примеры: только отмеченные нарушения, на нужном JSDoc и с номером из скилла', t => {
+test('примеры: только отмеченные нарушения, на нужной строке и с номером из скилла', t => {
   const files = Object.fromEntries(readdirSync(examples).filter(f => /\.tsx?$/.test(f))
     .map(f => [f, readFileSync(join(examples, f), 'utf8')]))
   const expected = []
@@ -73,17 +73,22 @@ test('профиль как основной конфиг: проверяетс�
 
 test('учитывает только соответствующий соседний тип и не скрывает остальные параметры', t => {
   const props = ['interface Props {', '  /** Название на этикетке. */', '  name: string', '  rank: number', '}'].join('\n')
+  const documentedProps = props.replace('  rank: number', '  /** Номер стойки. */\n  rank: number')
   const badge = '/** Показывает этикетку. */\nexport const Badge = ({ name, rank }: Props) => <i>{name}{rank}</i>'
   const docs = '/**\n * Показывает этикетку.\n *\n * `rank`: номер стойки.\n */'
+  const documentedBadge = badge.replace('/** Показывает этикетку. */', docs)
   const diagnostics = lint(t, {
     'partial.tsx': `${props}\n${badge}`,
-    'ok.tsx': `${props}\n${badge.replace('/** Показывает этикетку. */', docs)}`,
-    'unrelated.tsx': `${props}\ntype Other = number\n${badge.replace('/** Показывает этикетку. */', docs)}`,
+    'field-only.tsx': `${props}\n${documentedBadge}`,
+    'ok.tsx': `${documentedProps}\n${badge}`,
+    'unrelated.tsx': `${documentedProps}\ntype Other = number\n${documentedBadge}`,
     'imported.tsx': `import type { Props } from './props'\n${badge}`,
     'next.mts': '/** Номер заказа. */\ntype Id = number\n/** Возвращает ключ. */\nexport function key(id: Id, prefix: string) { return prefix + id }'
   })
-  assert.deepEqual(diagnostics.map(d => [d.file, d.rule]).sort(),
-    ['partial.tsx', 'unrelated.tsx', 'imported.tsx', 'next.mts'].map(f => [f, '1.4']).sort())
+  assert.deepEqual(diagnostics.map(d => [d.file, d.rule]).sort(), [
+    ['partial.tsx', '1.4'], ['partial.tsx', '3.1.1'], ['field-only.tsx', '3.1.1'],
+    ['unrelated.tsx', '1.4'], ['imported.tsx', '1.4'], ['next.mts', '1.4']
+  ].sort())
 })
 
 test('одинаково проверяет методы, тип функции, перегрузку и видимую функцию в обёртке React', t => {
