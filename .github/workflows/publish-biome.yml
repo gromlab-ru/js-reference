@@ -111,7 +111,8 @@ jobs:
         env:
           VERIFIED_SHA256: ${{ needs.pack.outputs.sha256 }}
         run: |
-          archives=(dist/*.tgz)
+          # Префикс ./ отличает локальный архив от сокращённого адреса GitHub owner/repo.
+          archives=(./dist/*.tgz)
           [[ ${#archives[@]} == 1 && -f "${archives[0]}" ]]
           printf '%s  %s\n' "$VERIFIED_SHA256" "${archives[0]}" | sha256sum --check -
           # Первый выпуск создаёт владелец пакета, а не CI.
