@@ -123,7 +123,7 @@ test('не читает заголовки внутри примеров и те
   const code = [
     '/**', ' * Выбирает заявку.', ' *', ' * ```ts', ' * `old`: пример, не параметр.', ' * ```', ' *',
     ' * `arg1[1]`: `id` — заявка.', ' *', ' * `extra`: дополнительные номера.', ' * @see queue',
-    ' * `other`: строка после тега.', ' */',
+    ' * `other`: строка после тега.', ' * @example', ' * ```text', ' * @param old - Текст примера.', ' * ```', ' */',
     'export function pick(this: void, [, id]: [string, string], ...extra: number[]) { return id + extra.length }'
   ].join('\r\n')
   assert.deepEqual(lint(t, { 'params.ts': code }), [])

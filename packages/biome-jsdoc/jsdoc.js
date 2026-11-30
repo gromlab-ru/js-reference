@@ -40,12 +40,14 @@ function readBlock(owner, field = false, check = true) {
   }
   const { doc, detached } = found
   const rows = doc.text.slice(3, -2).split(/\r\n?|\n/)
-  const block = { doc, seen: new Set(), lines: [], multi: rows.length > 1 }
+  const block = { doc, seen: new Set(), lines: [], params: [], multi: rows.length > 1 }
   if (detached) {
     if (field && check) issue(block, '3.1', 'Между JSDoc и полем или значением оставлена пустая строка.')
     return
   }
   let fence = ''
+  let inTags = false
+  let param
   for (const [i, raw] of rows.entries()) {
     const line = (i === 0 ? raw.trimStart() : raw.replace(/^[ \t]*\* ?/, '')).trimEnd()
     const trim = line.trimStart()
@@ -54,8 +56,23 @@ function readBlock(owner, field = false, check = true) {
       if (delimiter?.startsWith(fence) && trim === delimiter) fence = ''
       continue
     }
-    if (delimiter) { fence = delimiter; block.lines.push(''); continue }
-    if (/^@[\w-]+/.test(trim)) break // Теги и примеры после них — не абзацы параметров.
+    if (delimiter) {
+      fence = delimiter
+      if (!inTags) block.lines.push('')
+      else param?.lines.push('')
+      continue
+    }
+    const tag = /^@[\w-]+/.exec(trim)?.[0]
+    if (tag) {
+      inTags = true
+      param = undefined
+      if (tag === '@param') {
+        const [, path, text = ''] = /^@param\s+(\S+)(?:\s+(.*))?$/u.exec(trim) ?? []
+        param = { path, text: text.replace(/^-(?:\s+|$)/u, ''), lines: [] }
+        block.params.push(param)
+      }
+    }
+    if (inTags && !param) continue
     if (check && i && raw.trim() && !/^[ \t]*\*(?:\s|$)/.test(raw)) {
       issue(block, '4.2', 'Продолжай абзац на строке со звёздочкой и пробелом.')
     }
@@ -63,7 +80,7 @@ function readBlock(owner, field = false, check = true) {
     if (check && i && raw.length > 96 && raw.replace(/`[^`]*`|https?:\/\/\S+|\S{24,}/g, '…').length > 96) {
       issue(block, '4.1', 'Строка прозы заметно длиннее ориентира 80. Проверь место переноса.', 'warning')
     }
-    block.lines.push(line)
+    if (!tag) (param?.lines ?? block.lines).push(line)
   }
   while (block.lines.length && !block.lines.at(-1)) block.lines.pop()
   const first = block.lines.findIndex(line => line !== '')
@@ -261,38 +278,55 @@ function checkCall(block, fn, previous, previousOwner) {
     actual.push({ path: match[1], text: match[2].trim(), i })
     if (block.lines[i - 1] !== '' || !/^\s+\S/.test(match[2])) issue(block, '1.4.1', 'Отдели абзац пустой строкой и поясни значение после двоеточия.')
   }
-  // Разрешаем пропуск только подписей, которым соответствует задокументированная часть соседнего типа.
-  let j = 0
+  const described = new Set(actual.map(p => p.path))
+  for (const param of block.params) {
+    if (!param.path || !param.text) {
+      issue(block, '1.4.3', 'После @param укажи имя или путь, затем поясни значение в той же строке.')
+      return
+    }
+    if (described.has(param.path)) {
+      issue(block, '1.4.3', `Опиши \`${param.path}\` один раз: в абзаце или через @param.`)
+      return
+    }
+    described.add(param.path)
+  }
+  // Теги идут после основного текста. Порядок сигнатуры проверяем отдельно для абзацев и для тегов.
+  const sources = [{ entries: actual, index: 0 }, { entries: block.params, index: 0 }]
   for (const [k, spec] of expected.entries()) {
     if (spec.unknown) {
       const remaining = new Set(expected.slice(k + 1).map(p => p.path))
-      while (j < actual.length && !remaining.has(actual[j].path)) j++
+      for (const source of sources) {
+        while (source.entries[source.index] && !remaining.has(source.entries[source.index].path)) source.index++
+      }
       continue
     }
-    const a = actual[j]
-    if (a?.path !== spec.path) {
+    const source = sources.find(s => s.entries[s.index]?.path === spec.path)
+    if (!source) {
       if (spec.covered) continue
+      const a = sources.map(s => s.entries[s.index]).find(Boolean)
       const path = a?.path ?? ''
       let rule = '1.4'
       if (!a && spec.optional) {
-        issue(block, '1.5.1', `Нет абзаца \`${spec.path}\`: поясни, что произойдёт при пропуске аргумента.`)
+        issue(block, '1.5.1', `Нет описания \`${spec.path}\`: поясни, что произойдёт при пропуске аргумента.`)
         return
       }
       if (path.startsWith(spec.path) && /^[.\[]/.test(path.slice(spec.path.length))) rule = spec.pattern ? '1.6.1' : '1.6'
       else if (spec.pattern && path.replace(/^arg\d+\.?/, '') === spec.leaf) rule = '1.6.2'
       else if (spec.pattern === 'object' && spec.alias && (path === spec.alias || path.endsWith('.' + spec.alias))) rule = '1.6.3'
       else if (spec.pattern === 'array' && path.includes('[')) rule = '1.6.4'
-      issue(block, rule, `По сигнатуре ожидается \`${spec.path}\`. ${a ? `В JSDoc указано \`${path}\`.` : 'Абзац отсутствует.'}`)
+      issue(block, rule, `По сигнатуре ожидается \`${spec.path}\`. ${a ? `В JSDoc указано \`${path}\`.` : 'Описание отсутствует.'}`)
       return
     }
+    const a = source.entries[source.index++]
     if (spec.pattern === 'array' && spec.alias && (!a.text.startsWith(`\`${spec.alias}\` — `) || !a.text.slice(spec.alias.length + 5).trim())) {
       issue(block, '1.6.4', `После \`${spec.path}\`: укажи \`${spec.alias}\` — назначение элемента.`)
     }
-    const items = cases(block, block.lines.slice(a.i + 1, actual[j + 1]?.i), 2, '1.5')
+    const lines = a.lines ?? block.lines.slice(a.i + 1, source.entries[source.index]?.i)
+    const items = cases(block, lines, 2, '1.5')
     checkLabels(block, domain(spec.ty), items, '1.5')
-    j++
   }
-  if (actual[j]) issue(block, '1.4', `Абзац \`${actual[j].path}\` не соответствует параметру сигнатуры.`)
+  const extra = sources.map(s => s.entries[s.index]).find(Boolean)
+  if (extra) issue(block, '1.4', `Описание \`${extra.path}\` не соответствует параметру сигнатуры.`)
 }
 
 function declaration(owner) {

@@ -1,6 +1,6 @@
 {
   "name": "@gromlab/biome-jsdoc",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Плагин Biome для JSDoc в TypeScript и TSX: сверяет подписи параметров с сигнатурами функций и React-компонентов, проверяет списки вариантов и переносы строк.",
   "homepage": "https://github.com/gromlab-ru/js-reference/tree/main/packages/biome-jsdoc#readme",
   "type": "module",

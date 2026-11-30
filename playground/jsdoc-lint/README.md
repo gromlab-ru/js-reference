@@ -27,7 +27,8 @@ npm run lint -- --confirm examples/documented.ts
 | --- | --- |
 | [documented.ts](examples/documented.ts) | Без замечаний: необязательное поле с тремя случаями, порядок аргументов, переименование, вложенный кортеж, перенос пункта и пояснение цикла. |
 | [signature-errors.ts](examples/signature-errors.ts) | Назначение, форма абзаца, варианты, отсутствующий параметр, подписи объекта и массива. |
-| [components.tsx](examples/components.tsx) и [component-errors.tsx](examples/component-errors.tsx) | Сравни два случая: у обоих типов не описано поле, но только у `Ticket` не хватает абзаца о параметре. |
+| [components.tsx](examples/components.tsx) и [component-errors.tsx](examples/component-errors.tsx) | У обоих типов не описано поле. У `Badge` параметр описан через `@param`, а у `Ticket` описания не хватает. |
+| [param-tags.ts](examples/param-tags.ts) | `@param` вместо абзаца, проверка имени и вариантов, повторное описание параметра. |
 | [value-errors.ts](examples/value-errors.ts) | Отступ и место комментария, выбор формы, отсутствующее поле, пропущенная метка, длинная строка и подпись шага. |
 | [review.ts](examples/review.ts) | Линтер должен промолчать. Сравни обещание `peek` с вызовом `shift()` и попробуй отличить `Delivered` по его подписи. |
 

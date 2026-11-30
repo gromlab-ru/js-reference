@@ -8,7 +8,7 @@ interface BadgeProps {
 /**
  * Показывает этикетку получателя с номером очереди.
  *
- * `priority`: место получателя в очереди на выдачу.
+ * @param priority - Место получателя в очереди на выдачу.
  */
 export function Badge({ name: recipient, priority }: BadgeProps) {
   return <span>{priority}: {recipient}</span>
