@@ -1,6 +1,6 @@
 {
   "name": "@gromlab/biome-jsdoc",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Проверки jsdoc-styleguide для TypeScript и TSX: место и форма JSDoc, теги @param, списки вариантов и пустые строки.",
   "homepage": "https://github.com/gromlab-ru/js-reference/tree/main/packages/biome-jsdoc#readme",
   "type": "module",
