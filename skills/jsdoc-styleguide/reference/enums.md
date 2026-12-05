@@ -22,12 +22,16 @@
 export enum ContentType {
   /** Данные в формате JSON. */
   Json = 'application/json',
+
   /** Документ, составленный по правилам JSON:API. */
   JsonApi = 'application/vnd.api+json',
+
   /** Форма, в которой можно передавать файлы вместе с обычными полями. */
   FormData = 'multipart/form-data',
+
   /** Поля формы, закодированные как пары имён и значений. */
   UrlEncoded = 'application/x-www-form-urlencoded',
+
   /** Содержимое, которое получатель читает как обычный текст. */
   Text = 'text/plain'
 }

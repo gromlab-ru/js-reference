@@ -12,7 +12,7 @@ React SPA, а `nextjs-reference` — с правилами Next.js App Router и
 | --- | --- |
 | [ts-standarts](#ts-standarts) | Правила типов и исполняемого кода TypeScript, линтер и форматтер Biome |
 | [ts-styleguide](#ts-styleguide) | Написание TypeScript |
-| [jsdoc-standarts](#jsdoc-standarts) | Написание и проверка JSDoc в TypeScript |
+| [jsdoc-styleguide](#jsdoc-styleguide) | Написание и проверка JSDoc в TypeScript |
 | [tsx-styleguide](#tsx-styleguide) | Написание React-компонентов |
 | [postcss-styleguide](#postcss-styleguide) | Написание CSS и CSS Modules |
 | [html-styleguide](#html-styleguide) | Написание HTML |
@@ -31,12 +31,12 @@ React SPA, а `nextjs-reference` — с правилами Next.js App Router и
 
 ### Зависимости
 
-Для задач по JSDoc — `jsdoc-standarts`.
+Для задач по JSDoc — `jsdoc-styleguide`.
 
 ### Установка
 
 ```bash
-npx skills add gromlab-ru/js-reference --skill ts-standarts jsdoc-standarts
+npx skills add gromlab-ru/js-reference --skill ts-standarts jsdoc-styleguide
 ```
 
 ## ts-styleguide
@@ -54,13 +54,13 @@ npx skills add gromlab-ru/js-reference --skill ts-standarts jsdoc-standarts
 npx skills add gromlab-ru/js-reference --skill ts-styleguide
 ```
 
-## jsdoc-standarts
+## jsdoc-styleguide
 
 Правила JSDoc для констант, функций, объектов, интерфейсов, перечислений, классов и объявлений `type` в TypeScript,
 а также для React-компонентов в TSX.
-В [SKILL.md](skills/jsdoc-standarts/SKILL.md) собраны правила и примеры для объявлений, шагов реализации и отдельных значений.
+В [карте проверок](skills/jsdoc-styleguide/SKILL.md#что-проверяет-biome-и-что-проверять-на-ревью) перечислены автоматические проверки.
 [Профиль Biome](packages/biome-jsdoc/README.md) поставляется отдельным npm-пакетом `@gromlab/biome-jsdoc`.
-В скилле есть [пример подключения](skills/jsdoc-standarts/assets/biome/biome.example.json), но нет исходников плагина.
+В скилле есть [пример подключения](skills/jsdoc-styleguide/assets/biome/biome.example.json), но нет исходников плагина.
 [Плейграунд](playground/jsdoc-lint/README.md) содержит примеры замечаний и тесты.
 
 ### Зависимости
@@ -70,7 +70,7 @@ npx skills add gromlab-ru/js-reference --skill ts-styleguide
 ### Установка
 
 ```bash
-npx skills add gromlab-ru/js-reference --skill jsdoc-standarts
+npx skills add gromlab-ru/js-reference --skill jsdoc-styleguide
 ```
 
 ## Выпуск npm-пакета

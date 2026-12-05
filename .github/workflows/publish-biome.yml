@@ -5,7 +5,7 @@ on:
     paths:
       - 'packages/biome-jsdoc/**'
       - 'playground/jsdoc-lint/**'
-      - 'skills/jsdoc-standarts/**'
+      - 'skills/jsdoc-styleguide/**'
       - '.github/workflows/publish-biome.yml'
   push:
     branches: [main]
@@ -13,7 +13,7 @@ on:
     paths:
       - 'packages/biome-jsdoc/**'
       - 'playground/jsdoc-lint/**'
-      - 'skills/jsdoc-standarts/**'
+      - 'skills/jsdoc-styleguide/**'
       - '.github/workflows/publish-biome.yml'
   workflow_dispatch:
 

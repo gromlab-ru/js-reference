@@ -25,7 +25,7 @@
 skills/
 ├── ts-standarts/         правила кода и типов TypeScript, линтер и форматтер Biome
 ├── ts-styleguide/        TypeScript и value-predicates
-├── jsdoc-standarts/      написание и проверка JSDoc в TypeScript
+├── jsdoc-styleguide/     написание и проверка JSDoc в TypeScript
 ├── tsx-styleguide/       React-компоненты в TSX; использует ts-styleguide
 ├── postcss-styleguide/   CSS и CSS Modules с PostCSS
 ├── html-styleguide/      HTML

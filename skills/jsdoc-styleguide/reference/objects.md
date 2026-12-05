@@ -28,6 +28,7 @@
 export const AUTHENTICATION_ERROR_CODE = {
   /** Вход отклонён из-за неверных учётных данных. */
   INVALID_CREDENTIALS: 'AUTHENTICATION_INVALID_CREDENTIALS',
+
   /** Сервис авторизации временно недоступен. */
   TEMPORARILY_UNAVAILABLE: 'AUTHENTICATION_TEMPORARILY_UNAVAILABLE'
 } as const

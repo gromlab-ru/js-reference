@@ -1,60 +1,45 @@
 /**
  * Возвращает номера заявок в выбранном порядке.
  *
- * `numbers`: номера заявок из журнала.
- *
- * @param order - Какой номер поставить первым.
- *   - `asc` или аргумент не передан — наименьший
- *   - `desc` — наибольший
+ * @param numbers - Номера заявок из журнала.
+ * @param [order=asc] - Какой номер поставить первым:
+ *   - `asc` — наименьший.
+ *   - `desc` — наибольший.
  * @returns Новый список. Изменения в нём не меняют исходный список.
  */
-export function listNumbers(numbers: number[], order?: 'asc' | 'desc') {
+export function listNumbers(numbers: number[], order: 'asc' | 'desc' = 'asc') {
   return [...numbers].sort((a, b) => order === 'desc' ? b - a : a - b)
 }
 
+// Ожидается: 2.3.1
 /**
  * Формирует ключ заявки для журнала.
  *
  * `id`: номер заявки.
- *
- * @param prefix - Код журнала в начале ключа.
  */
-export function requestKey(prefix: string, id: number) {
-  return `${prefix}-${id}`
-}
+export const requestKey = (id: number) => String(id)
 
-// Ожидается: 1.4.3
+// Ожидается: 2.3.4
 /**
- * Возвращает номер заявки в виде строки.
+ * Ограничивает число заявок на экране.
  *
- * `id`: номер заявки в журнале.
- *
- * @param id - Номер заявки в журнале.
+ * @param [limit=5] - Число видимых заявок.
  */
-export const formatId = (id: number) => String(id)
+export const pageSize = (limit = 10) => limit
 
-// Ожидается: 1.4.3
+// Ожидается: 2.3.5
 /**
- * Возвращает номер стойки в виде строки.
+ * Возвращает доступное число мест.
  *
- * @param desk -
+ * @param [limit] - Верхняя граница; без ограничения доступны все места.
  */
-export const formatDesk = (desk: number) => String(desk)
+export const slots = (limit: number | undefined) => limit ?? Infinity
 
-// Ожидается: 1.4
+// Ожидается: 2.3.3
 /**
- * Возвращает номер заявки с кодом журнала.
+ * Выбирает первый или последний номер из очереди.
  *
- * @param id - Номер заявки.
- * @param prefix - Код журнала.
- */
-export const label = (prefix: string, id: number) => `${prefix}: ${id}`
-
-// Ожидается: 1.5
-/**
- * Выбирает нужный конец списка.
- *
- * @param order - С какого конца начать.
- *   - `asc` — с начала
+ * @param order - С какого конца начать:
+ *   - `asc` — с начала.
  */
 export const startIndex = (order: 'asc' | 'desc') => order === 'asc' ? 0 : -1

@@ -1,13 +1,16 @@
+/**
+ * Подпись посылки.
+ */
 interface Props {
-  /** Получатель, указанный на посылке. */
+  // Ожидается: 4.2.1
   recipient: string
-  // Ожидается: 3.1.1
-  desk: number
 }
 
-// Ожидается: 1.4
-/** Показывает, к какой стойке подойти получателю. */
-export const Ticket = ({ recipient, desk }: Props) => <span>{recipient}: {desk}</span>
-
-// Добавь JSDoc над desk в соседнем Props: оба замечания исчезнут.
-// Один абзац в шапке Ticket исправит только 1.4. См. components.tsx.
+// Ожидается: 2.3.6
+/**
+ * Показывает имя получателя посылки.
+ *
+ * @param props - Данные для подписи.
+ * @param props.name - Имя получателя.
+ */
+export const Ticket = ({ recipient: name }: Props) => <span>{name}</span>

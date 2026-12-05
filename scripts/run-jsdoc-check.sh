@@ -8,7 +8,7 @@ fail() { printf '%s\n' "$1" >&2; exit 2; }
 root=$(cd -- "${BASH_SOURCE[0]%/*}/.." && pwd -P)
 play="$root/playground/jsdoc-lint"
 case $1 in
-  file)
+  file|format-preview)
     [[ $# == 3 && $3 =~ ^examples/[a-zA-Z0-9_-]+\.(ts|tsx|cts|mts)$ ]] || fail 'Укажите один файл, например --confirm examples/documented.ts.'
     cd -- "$play"
     [[ -f $3 && ! -L $3 ]] || fail 'Пример не найден или является символической ссылкой.'
@@ -30,13 +30,17 @@ libc=-musl
 if [[ $(getconf GNU_LIBC_VERSION 2>/dev/null) == glibc* ]]; then libc=''; fi
 cli="$play/node_modules/@biomejs/cli-linux-$arch$libc/biome"
 [[ -f $cli && -x $cli ]] && IFS= read -r -N4 magic < "$cli" && [[ $magic == $'\x7fELF' ]] || fail 'Нативный Biome не найден в плейграунде. Другой CLI не запускаем.'
-if [[ $1 == file ]]; then
-  cmd=("$cli" lint --max-diagnostics=20 "$3")
-else
-  cmd=(node --test --test-concurrency=1 "$play/biome.test.mjs")
-fi
+case $1 in
+  file) cmd=("$cli" lint --max-diagnostics=20 "$3") ;;
+  format-preview)
+    # Форматируем стандартный ввод. Путь задаёт язык и конфиг, файл не перезаписывается.
+    cmd=("$cli" format --stdin-file-path "$3")
+    exec < "$3"
+    ;;
+  suite) cmd=(node --test --test-concurrency=1 "$play/biome.test.mjs") ;;
+esac
 
-# Имя общее у lint и тестов: systemd не создаст вторую группу, пока занята первая.
+# Имя общее у всех проверок: systemd не создаст вторую группу, пока занята первая.
 exec systemd-run --user --scope --quiet --collect --unit=js-reference-jsdoc \
   -p CPUQuota=50% -p MemoryMax=512M -p MemorySwapMax=0 -p TasksMax=64 -p RuntimeMaxSec=45s \
   bash -eu -c '
