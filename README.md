@@ -10,48 +10,31 @@ React SPA, а `nextjs-reference` — с правилами Next.js App Router и
 
 | Скил | Назначение |
 | --- | --- |
-| [ts-standarts](#ts-standarts) | Правила типов и исполняемого кода TypeScript, линтер и форматтер Biome |
-| [ts-styleguide](#ts-styleguide) | Написание TypeScript |
+| [ts-styleguide](#ts-styleguide) | Написание и ревью TypeScript |
 | [jsdoc-styleguide](#jsdoc-styleguide) | Написание и проверка JSDoc в TypeScript |
-| [tsx-styleguide](#tsx-styleguide) | Написание React-компонентов |
-| [postcss-styleguide](#postcss-styleguide) | Написание CSS и CSS Modules |
-| [html-styleguide](#html-styleguide) | Написание HTML |
+| [tsx-styleguide](#tsx-styleguide) | Написание и ревью React-компонентов в TSX |
+| [postcss-styleguide](#postcss-styleguide) | Написание и ревью CSS и CSS Modules |
+| [html-styleguide](#html-styleguide) | Написание и ревью HTML |
 | [react-reference](#react-reference) | Разработка клиентских React-приложений |
 | [nextjs-reference](#nextjs-reference) | Разработка Next.js App Router с SSR |
 
 В зависимостях перечислены другие скилы. Команды установки включают сам скил и все его зависимости.
 
-## ts-standarts
-
-Стандарт написания и ревью TypeScript в `.ts`, `.mts` и `.cts`: правила типов и исполняемого кода, выбор предикатов
-из `ts-extras` и готовый профиль Biome для форматирования и линта.
-В [порядке ревью](skills/ts-standarts/reference/review.md) показано, как проверить изменение на месте вызова
-и обосновать замечание.
-Для ручной проверки открой [плейграунд с двумя примерами](playground/ts-standarts/README.md) как отдельный проект.
-
-### Зависимости
-
-Для задач по JSDoc — `jsdoc-styleguide`.
-
-### Установка
-
-```bash
-npx skills add gromlab-ru/js-reference --skill ts-standarts jsdoc-styleguide
-```
-
 ## ts-styleguide
 
-Правила оформления TypeScript: именование, функции, типы, импорты, комментарии и проверки данных. Включает готовые
-функции `value-predicates` для проверки неизвестных и отсутствующих значений.
+[Стандарт TypeScript](skills/ts-styleguide/SKILL.md) для `.ts`, `.mts` и `.cts`: типы, сигнатуры, исполняемый код,
+проверки значений и публичные точки входа. На правила можно ссылаться по номеру. Линтер и форматтер не обязательны.
+
+Для проверок значений в разделе 27 используется `ts-extras@3`. Это зависимость приложения, а не скилл.
 
 ### Зависимости
 
-Нет.
+Для работы с JSDoc — `jsdoc-styleguide`.
 
 ### Установка
 
 ```bash
-npx skills add gromlab-ru/js-reference --skill ts-styleguide
+npx skills add gromlab-ru/js-reference --skill ts-styleguide jsdoc-styleguide
 ```
 
 ## jsdoc-styleguide
@@ -102,23 +85,24 @@ CI сверит SHA-256 и отправит проверенный `.tgz` в npm
 
 ## tsx-styleguide
 
-Правила написания React-компонентов на TypeScript: свойства, подготовка данных, условное отображение, хуки,
-декомпозиция JSX и комментарии.
+[Стандарт TSX для React](skills/tsx-styleguide/SKILL.md) определяет, как объявлять компоненты, передавать свойства,
+оформлять JSX, отображать состояния и списки, работать с событиями и хуками. Применяй его вместе с обоими скиллами ниже.
 
 ### Зависимости
 
 - `ts-styleguide` — общие правила TypeScript и проверки значений.
+- `jsdoc-styleguide` — JSDoc в TypeScript и TSX.
 
 ### Установка с зависимостями
 
 ```bash
-npx skills add gromlab-ru/js-reference --skill tsx-styleguide ts-styleguide
+npx skills add gromlab-ru/js-reference --skill tsx-styleguide ts-styleguide jsdoc-styleguide
 ```
 
 ## postcss-styleguide
 
-Правила написания CSS и CSS Modules с PostCSS: имена классов, вложенность, модификаторы, переменные и адаптивная вёрстка.
-Подходит для разных фреймворков и библиотек компонентов.
+[Стандарт CSS с PostCSS](skills/postcss-styleguide/SKILL.md) для CSS и CSS Modules: оформление, имена классов,
+селекторы, модификаторы, переменные, адаптивность и изоляция стилей.
 
 ### Зависимости
 
@@ -132,8 +116,8 @@ npx skills add gromlab-ru/js-reference --skill postcss-styleguide
 
 ## html-styleguide
 
-Правила HTML-разметки: оформление элементов и атрибутов, семантика и комментарии. Применяется к HTML-файлам
-и HTML-частям шаблонов.
+[Стандарт HTML](skills/html-styleguide/SKILL.md) для файлов `.html` и разметки в шаблонах: оформление,
+выбор элементов, атрибуты, доступность, формы и комментарии. Не применяется к JSX и TSX.
 
 ### Зависимости
 
@@ -157,6 +141,7 @@ npx skills add gromlab-ru/js-reference --skill html-styleguide
 ### Зависимости
 
 - `ts-styleguide` — TypeScript.
+- `jsdoc-styleguide` — JSDoc в TypeScript и TSX.
 - `tsx-styleguide` — React-компоненты.
 - `postcss-styleguide` — CSS и CSS Modules.
 - `html-styleguide` — HTML.
@@ -168,7 +153,7 @@ npx skills add gromlab-ru/js-reference --skill html-styleguide
 ### Установка с зависимостями
 
 ```bash
-npx skills add gromlab-ru/js-reference --skill react-reference ts-styleguide tsx-styleguide postcss-styleguide html-styleguide
+npx skills add gromlab-ru/js-reference --skill react-reference ts-styleguide jsdoc-styleguide tsx-styleguide postcss-styleguide html-styleguide
 npx skills add gromlab-ru/unit-architecture --skill unit-architecture
 npx skills add gromlab-ru/template-file-generator --skill template-generation
 npx skills add gromlab-ru/rest-api-codegen --skill rest-api-codegen-ru
@@ -189,6 +174,7 @@ npx skills add gromlab-ru/svg-sprites --skill svg-sprites-ru
 ### Зависимости
 
 - `ts-styleguide` — серверный и клиентский TypeScript.
+- `jsdoc-styleguide` — JSDoc в TypeScript и TSX.
 - `tsx-styleguide` — React-компоненты в обеих средах.
 - `postcss-styleguide` — CSS и CSS Modules.
 - `html-styleguide` — самостоятельные HTML-файлы.
@@ -197,14 +183,40 @@ npx skills add gromlab-ru/svg-sprites --skill svg-sprites-ru
 - `rest-api-codegen-ru` — REST-клиенты и транспорт SSR.
 - `svg-sprites-ru` — SVG-спрайты в режиме Next.js App Router.
 
-`react-reference` не требуется: процесс Next.js описан внутри самостоятельного skill.
+`react-reference` не требуется. В `nextjs-reference` порядок работы с App Router и SSR описан в
+`reference/application/`, настройки библиотек — в `reference/libraries/`, начальные шаблоны — в `assets/templates/`.
+Структура демонстрационного приложения React SPA не обязательна для Next.js.
 
 ### Установка с зависимостями
 
 ```bash
-npx skills add gromlab-ru/js-reference --skill nextjs-reference ts-styleguide tsx-styleguide postcss-styleguide html-styleguide
+npx skills add gromlab-ru/js-reference --skill nextjs-reference ts-styleguide jsdoc-styleguide tsx-styleguide postcss-styleguide html-styleguide
 npx skills add gromlab-ru/unit-architecture --skill unit-architecture
 npx skills add gromlab-ru/template-file-generator --skill template-generation-ru
 npx skills add gromlab-ru/rest-api-codegen --skill rest-api-codegen-ru
 npx skills add gromlab-ru/svg-sprites --skill svg-sprites-ru
 ```
+
+## Разработка репозитория
+
+- [Разработка стайлгайдов](docs/styleguide-development.md) — как формулировать правила, выбирать примеры и описывать проверки.
+- [Сопровождение React Reference](docs/react-reference-development.md) — где менять правила, как обновлять демо и фиксировать расхождения.
+
+### Проверка поставки
+
+[Процесс CI для скиллов](.github/workflows/skills.yml) выполняет из корня репозитория следующие команды:
+
+1. `npm ci` — устанавливает зависимости.
+2. `npm run check:skills` — проверяет расположение и наличие `SKILL.md`, уникальность имён и YAML-заголовки.
+   Проверка охватывает все файлы под контролем Git и новые неигнорируемые файлы, включая скрытые каталоги.
+   Локальные сторонние скиллы не участвуют, пока их не добавили в Git. Принудительное добавление их точек входа
+   приведёт к ошибке.
+3. `npm run test:skills` — запускает тесты проверки поставки без Biome.
+4. `npm run test:ts-biome` — проверяет [профиль Biome для TypeScript](playground/ts-biome/README.md) и примеры
+   из `ts-styleguide`. Профиль не входит в поставку скилла.
+
+Профиль JSDoc проверяет [отдельный процесс CI](.github/workflows/publish-biome.yml) на собранном npm-пакете
+в контейнере с ограничением ресурсов. Для локальной проверки JSDoc используй только
+[защищённые команды](playground/jsdoc-lint/README.md#безопасный-запуск).
+
+Перед локальным запуском агент должен [согласовать каждую команду с пользователем](AGENTS.md#безопасность-локальных-проверок).

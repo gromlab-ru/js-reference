@@ -1,5 +1,5 @@
 {
-  "name": "ts-standarts-playground",
+  "name": "ts-biome-playground",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },

@@ -6,22 +6,22 @@ import { basename, dirname, join } from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
-const skill = fileURLToPath(new URL('../../skills/ts-standarts/', import.meta.url))
+const profile = fileURLToPath(new URL('./profile/', import.meta.url))
 const cli = fileURLToPath(import.meta.resolve('@biomejs/biome/bin/biome'))
 // Тесты используют свою сборку. Не передаём npm-обёртке путь, по которому она может запустить себя.
 if (process.env.BIOME_BINARY) throw new Error('Для тестов профиля TypeScript сними BIOME_BINARY.')
 
-// Приложение получает только поставляемые ресурсы по инструкции из assets/biome.
+// Подключаем в тестовом приложении только файлы из инструкции к профилю.
 function consumer(t, files, config = {}) {
   const root = mkdtempSync(join(tmpdir(), 'ts standards '))
   t.after(() => rmSync(root, { recursive: true, force: true }))
-  const tools = join(root, 'tools/ts-standarts')
+  const tools = join(root, 'tools/ts-biome')
   mkdirSync(tools, { recursive: true })
   for (const name of ['ts.json', 'rules.js', 'ts-extras.settings.js']) {
-    copyFileSync(join(skill, 'assets/biome', name), join(tools, name))
+    copyFileSync(join(profile, name), join(tools, name))
   }
-  cpSync(join(skill, 'assets/biome/ts-extras'), join(tools, 'ts-extras'), { recursive: true })
-  writeFileSync(join(root, 'biome.json'), JSON.stringify({ extends: ['./tools/ts-standarts/ts.json'], ...config }))
+  cpSync(join(profile, 'ts-extras'), join(tools, 'ts-extras'), { recursive: true })
+  writeFileSync(join(root, 'biome.json'), JSON.stringify({ extends: ['./tools/ts-biome/ts.json'], ...config }))
   for (const [name, code] of Object.entries(files)) {
     const file = join(root, 'src', name)
     mkdirSync(dirname(file), { recursive: true })
@@ -105,16 +105,11 @@ test('различает let и счётчик, проверяет имена и
   ].sort())
 })
 
-test('все положительные примеры из обоих руководств проходят biome check без исправлений', t => {
-  const files = {}
-  for (const doc of ['code', 'types']) {
-    const text = readFileSync(join(skill, 'reference', `${doc}.md`), 'utf8')
-    for (const [index, match] of [...text.matchAll(/^```ts\n([\s\S]*?)^```$/gm)].entries()) {
-      const name = text.slice(0, match.index).match(/`([\w-]+\.ts)`[^\n]*:\n\n$/)?.[1] ?? `${doc}-${index}.ts`
-      files[name] = match[1]
-    }
-  }
-  assert.ok(files['board.ts'] && files['flight.ts'])
+test('примеры TypeScript из ts-styleguide проходят biome check без исправлений', t => {
+  const guide = readFileSync(new URL('../../skills/ts-styleguide/SKILL.md', import.meta.url), 'utf8')
+  const examples = [...guide.matchAll(/^```ts\n([\s\S]*?)^```$/gm)]
+  assert.ok(examples.length > 0, 'В ts-styleguide не найдены примеры TypeScript')
+  const files = Object.fromEntries(examples.map(([, code], index) => [`example-${index}.ts`, code]))
   assert.deepEqual(errors(consumer(t, files), 'check'), [])
 })
 
@@ -141,7 +136,7 @@ test('правила ts-extras распознают исходные выраж�
   })
   const results = extrasDiagnostics(consumer(t, fixtures))
   assert.deepEqual(results.map(d => `${d.location} ${d.rule}`).sort(), expected.sort())
-  const matrix = readFileSync(join(skill, 'assets/biome/ts-extras.md'), 'utf8')
+  const matrix = readFileSync(join(profile, 'ts-extras.md'), 'utf8')
   const rows = [...matrix.matchAll(/^\| `([\w-]+)` \| (Прямо|Частично|Ревью) \|/gm)]
   assert.equal(new Set(rows.map(m => m[1])).size, 46)
   assert.deepEqual(results.map(d => `${d.rule}:${d.severity}`).sort(),
@@ -198,7 +193,7 @@ test('настройка приложения отключает конкрет�
   ].join('\n') })
   const codes = () => extrasDiagnostics(root).map(d => d.rule).sort()
   assert.deepEqual(codes(), ['assert', 'assert-error', 'is-empty', 'is-non-empty'])
-  writeFileSync(join(root, 'tools/ts-standarts/ts-extras.settings.js'),
+  writeFileSync(join(root, 'tools/ts-biome/ts-extras.settings.js'),
     "export const disabledRules = new Set(['is-non-empty', 'assert-error'])\n")
   assert.deepEqual(codes(), ['assert', 'is-empty'])
 })

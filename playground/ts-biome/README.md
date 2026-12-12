@@ -1,6 +1,7 @@
 # Ручная проверка TypeScript с Biome
 
-Открой `playground/ts-standarts/` **как корневую папку проекта**. Для сравнения нужны ровно два файла:
+[Профиль Biome](profile/README.md) хранится в плейграунде и не входит в скилл `ts-styleguide`.
+Открой `playground/ts-biome/` **как корневую папку проекта**. Для сравнения нужны два файла:
 [с замечаниями](examples/problems.ts) и [исправленный](examples/correct.ts). Открой их рядом: номера разделов
 и имена функций совпадают. Оба файла корректны для TypeScript; различия показывает линтер.
 
@@ -37,8 +38,8 @@ npm run check:correct
 
 Чтобы проверить исключение вручную, удали строку `// biome-ignore …` в `correct.ts`: подсказка `assert-error`
 вернётся. Верни комментарий — она исчезнет. Чтобы отключить **один конкретный код** во всём приложении, см.
-[настройку `disabledRules`](../../skills/ts-standarts/assets/biome/README.md#как-отключить-замечание).
+[настройку `disabledRules`](profile/README.md#как-отключить-замечание).
 
 Дополнительно: `npm run lint` проверяет оба примера, `npm run lint -- examples/correct.ts` — выбранный файл,
-`npm run typecheck` — типы в обоих файлах. Из корня репозитория перейти сюда можно командой `cd playground/ts-standarts`.
+`npm run typecheck` — типы в обоих файлах. Из корня репозитория перейти сюда можно командой `cd playground/ts-biome`.
 Набор `ts-extras-cases/` предназначен для [автоматического сравнения линтеров](ts-extras-biome.md); в ручную проверку он не входит.

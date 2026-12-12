@@ -87,8 +87,8 @@ SSR-совместимым без проверки.
 ### Правила кода
 
 Загрузи `ts-styleguide` для TypeScript, `tsx-styleguide` вместе с ним для компонентов, `postcss-styleguide` для CSS
-и `html-styleguide` для самостоятельных HTML-файлов. Они доступны по имени в
-[js-reference](https://github.com/gromlab-ru/js-reference). `value-predicates` подключай по инструкции `ts-styleguide`.
+и `html-styleguide` для самостоятельных HTML-файлов. Для JSDoc используй `jsdoc-styleguide`.
+Все скиллы доступны по имени в [js-reference](https://github.com/gromlab-ru/js-reference).
 
 Каноны кода применяются и к серверной реализации. Доступность React API определяет среда: правило о хуках не требует
 добавлять хук в Server Component. Имена специальных файлов и обязательные экспорты Next.js сохраняются.

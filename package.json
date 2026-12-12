@@ -5,8 +5,8 @@
   "scripts": {
     "check:skills": "node scripts/check-skills.mjs",
     "test:jsdoc-biome": "bash scripts/run-jsdoc-check.sh suite",
-    "test:ts-biome": "node --test playground/ts-standarts/biome.test.mjs",
-    "test:ts-upstream": "node playground/ts-standarts/compare-upstream.mjs",
+    "test:ts-biome": "node --test playground/ts-biome/biome.test.mjs",
+    "test:ts-upstream": "node playground/ts-biome/compare-upstream.mjs",
     "test:skills": "node --test scripts/*.test.mjs"
   },
   "devDependencies": {

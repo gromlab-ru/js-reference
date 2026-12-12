@@ -7,31 +7,32 @@ CLI; сами проверки не требуют ESLint, TypeScript или `@b
 ## Подключение
 
 Из корня приложения установи проверенную версию CLI. Используй одну версию в редакторе, локально и в CI.
-Если проект также применяет скилл `jsdoc-standarts`, выбирай сборку Biome, совместимую с обоими профилями:
+Если проект также применяет скилл `jsdoc-styleguide`, выбирай сборку Biome, совместимую с обоими профилями:
 у плагина для чтения JSDoc есть отдельные требования.
 
 ```sh
 npm install --save-dev --save-exact @biomejs/biome@2.6.9
 ```
 
-Скопируй пресет и оба плагина. Здесь `SKILL` — путь к установленному скиллу; в этом репозитории это `./skills/ts-standarts`.
+Для подключения профиля к своему приложению скопируй конфигурацию и оба плагина из этого репозитория.
+Из корня приложения укажи путь к каталогу профиля. При обновлении сохрани свои настройки проверок `ts-extras`.
 
 ```sh
-SKILL=./.agents/skills/ts-standarts
-mkdir -p tools/ts-standarts
-cp "$SKILL/assets/biome/ts.json" "$SKILL/assets/biome/rules.js" tools/ts-standarts/
-cp -R "$SKILL/assets/biome/ts-extras" tools/ts-standarts/
-if [ ! -f tools/ts-standarts/ts-extras.settings.js ]; then
-  cp "$SKILL/assets/biome/ts-extras.settings.js" tools/ts-standarts/
+PROFILE=/path/to/js-reference/playground/ts-biome/profile
+mkdir -p tools/ts-biome
+cp "$PROFILE/ts.json" "$PROFILE/rules.js" tools/ts-biome/
+cp -R "$PROFILE/ts-extras" tools/ts-biome/
+if [ ! -f tools/ts-biome/ts-extras.settings.js ]; then
+  cp "$PROFILE/ts-extras.settings.js" tools/ts-biome/
 fi
 ```
 
 Создай `biome.json` в корне приложения. Если уже есть `biome.json` или `biome.jsonc`, добавь путь в его `extends`,
-сохранив настройки проекта. Если скилл доступен в CI, можно сразу указать путь к его `assets/biome/ts.json`.
+сохранив настройки проекта.
 
 ```json
 {
-  "extends": ["./tools/ts-standarts/ts.json"]
+  "extends": ["./tools/ts-biome/ts.json"]
 }
 ```
 
@@ -69,15 +70,15 @@ fi
   информацию об изменении поведения. См. [результат переноса каждого из 46 правил](ts-extras.md). Автоисправлений
   у них нет. Чтобы предупреждения завершали CI с ошибкой, используй `npx biome ci --error-on-warnings src`.
 
-Плагин показывает место ошибки, но не придумывает имя и не переписывает тип. Между самостоятельными объявлениями
-проверяй пустую строку при ревью: форматтер не вставляет все такие разделители. Выбор между `function` и стрелкой,
-смысл имён и поведение вызываемого кода проверяй по [правилам кода](../../reference/code.md)
-и [правилам типов](../../reference/types.md). Для проверки совместимости типов запускай `tsc` проекта.
+Плагин показывает место ошибки, но не придумывает имя и не переписывает тип. Форматтер не всегда вставляет
+пустую строку между самостоятельными объявлениями. Выбор между `function` и стрелкой,
+смысл имён и поведение вызываемого кода проверяй по [стандарту TypeScript](../../../skills/ts-styleguide/SKILL.md).
+Для проверки совместимости типов используй `tsc` проекта.
 
 ## Как отключить замечание
 
 **Одно правило `ts-extras` во всём приложении.** В копии профиля открой
-`tools/ts-standarts/ts-extras.settings.js` и укажи имя из сообщения без префикса `TS-EXTRAS/`:
+`tools/ts-biome/ts-extras.settings.js` и укажи имя из сообщения без префикса `TS-EXTRAS/`:
 
 ```js
 export const disabledRules = new Set(['is-non-empty'])
@@ -85,8 +86,7 @@ export const disabledRules = new Set(['is-non-empty'])
 
 Теперь `ids.length > 0` не даёт `[TS-EXTRAS/is-non-empty]`, а `ids.length === 0` по-прежнему даёт
 `[TS-EXTRAS/is-empty]`. Так же можно отключить информационную подсказку, например `assert-error`. Убери имя из
-списка, чтобы вернуть замечание. Команды подключения выше сохраняют этот файл при обновлении. При прямом `extends`
-из установленного скилла сначала скопируй профиль в приложение, чтобы настройка касалась только него.
+списка, чтобы вернуть замечание. Команды подключения выше сохраняют этот файл при обновлении.
 
 **Одно место в исходнике.** Для встроенного правила используй его категорию: например, `// biome-ignore lint/style/useConst: причина`.
 У JavaScript-плагина Biome 2.6.9 комментарий выбирает экспортированную **группу** проверок, а не код в квадратных
