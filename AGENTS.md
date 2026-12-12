@@ -38,6 +38,7 @@
 
 | Задача | Что обязательно прочитать |
 | --- | --- |
+| Создание скилла или изменение его структуры | [Разработка скиллов](docs/skill-development.md) |
 | Создание или изменение стайлгайда | [Разработка стайлгайдов](docs/styleguide-development.md) |
 | Изменение `react-reference`, включая любые правки `demo-app/` | [Сопровождение React Reference](docs/react-reference-development.md) |
 | Изменение `nextjs-reference` | [Особенности Next.js](README.md#nextjs-reference). Не переноси в него браузерные ограничения `react-reference`. |

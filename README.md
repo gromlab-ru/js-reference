@@ -39,9 +39,9 @@ npx skills add gromlab-ru/js-reference --skill ts-styleguide jsdoc-styleguide
 
 ## jsdoc-styleguide
 
-Правила JSDoc для констант, функций, объектов, интерфейсов, перечислений, классов и объявлений `type` в TypeScript,
-а также для React-компонентов в TSX.
-В [карте проверок](skills/jsdoc-styleguide/SKILL.md#что-проверяет-biome-и-что-проверять-на-ревью) перечислены автоматические проверки.
+[Правила JSDoc](skills/jsdoc-styleguide/SKILL.md) для констант, функций, объектов, интерфейсов, перечислений,
+классов и объявлений `type` в TypeScript, а также для React-компонентов и хуков.
+В [карте проверок](skills/jsdoc-styleguide/reference/checks/biome.md#карта-проверок) указано, что проверяется автоматически.
 [Профиль Biome](packages/biome-jsdoc/README.md) поставляется отдельным npm-пакетом `@gromlab/biome-jsdoc`.
 В скилле есть [пример подключения](skills/jsdoc-styleguide/assets/biome/biome.example.json), но нет исходников плагина.
 [Плейграунд](playground/jsdoc-lint/README.md) содержит примеры замечаний и тесты.
@@ -199,6 +199,7 @@ npx skills add gromlab-ru/svg-sprites --skill svg-sprites-ru
 
 ## Разработка репозитория
 
+- [Разработка скиллов](docs/skill-development.md) — как выбрать структуру и направить агента к нужным документам по задаче.
 - [Разработка стайлгайдов](docs/styleguide-development.md) — как формулировать правила, выбирать примеры и описывать проверки.
 - [Сопровождение React Reference](docs/react-reference-development.md) — где менять правила, как обновлять демо и фиксировать расхождения.
 
