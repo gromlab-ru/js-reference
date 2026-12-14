@@ -3,8 +3,8 @@
 Скилы для ИИ-агентов с правилами написания кода и разработки приложений. Они закрепляют единые соглашения, помогают
 выбирать решения и проверять результат.
 
-Стайлгайды можно использовать в разных проектах. `react-reference` объединяет их с правилами разработки клиентских
-React SPA, а `nextjs-reference` — с правилами Next.js App Router и SSR.
+Стайлгайды языка и разметки можно использовать в разных проектах. Для разработки клиентских React SPA выбирай
+`react-reference`, для Next.js App Router и SSR — `nextjs-reference`.
 
 ## Скилы
 
@@ -15,8 +15,9 @@ React SPA, а `nextjs-reference` — с правилами Next.js App Router и
 | [tsx-styleguide](#tsx-styleguide) | Написание и ревью React-компонентов в TSX |
 | [postcss-styleguide](#postcss-styleguide) | Написание и ревью CSS и CSS Modules |
 | [html-styleguide](#html-styleguide) | Написание и ревью HTML |
-| [react-reference](#react-reference) | Разработка клиентских React-приложений |
+| [react-reference](#react-reference) | Разработка клиентских React SPA на TypeScript и демонстрационное приложение |
 | [nextjs-reference](#nextjs-reference) | Разработка Next.js App Router с SSR |
+| [skill-authoring](#skill-authoring) | Создание, изменение и ревью скиллов |
 
 В зависимостях перечислены другие скилы. Команды установки включают сам скил и все его зависимости.
 
@@ -131,12 +132,13 @@ npx skills add gromlab-ru/js-reference --skill html-styleguide
 
 ## react-reference
 
-Референс разработки клиентских React SPA на TypeScript. Описывает структуру приложения, создание страниц и компонентов,
-работу с данными, состоянием, формами, маршрутизацией и стилями. Базовая авторизация — браузерный JWT
-в `Authorization: Bearer` с подтверждением сессии и проверкой прав на backend.
+[Руководство по разработке клиентских React SPA](skills/react-reference/SKILL.md) на TypeScript описывает структуру приложения,
+создание страниц и компонентов, работу с данными, состоянием, формами, маршрутизацией и стилями. Базовая
+авторизация — браузерный JWT в `Authorization: Bearer` с подтверждением сессии и проверкой прав на сервере.
 
-За правилами написания кода обращается к стайлгайдам. Включает запускаемое демонстрационное приложение. Предназначен
-для браузерных SPA; Next.js, SSR и серверный код находятся вне его области.
+Содержит [демонстрационное приложение](skills/react-reference/demo-app/README.md). Пример показывает вход,
+проверку сессии и защищённый маршрут, но пока не подтверждает
+[изоляцию поколений сессии](skills/react-reference/DOCUMENTATION-GAPS.md#gap-013-поколения-сессии-и-поздние-ответы-в-демо).
 
 ### Зависимости
 
@@ -197,11 +199,15 @@ npx skills add gromlab-ru/rest-api-codegen --skill rest-api-codegen-ru
 npx skills add gromlab-ru/svg-sprites --skill svg-sprites-ru
 ```
 
+## skill-authoring
+
+[Стандарт разработки скиллов](skills/skill-authoring/SKILL.md) помогает определить ожидаемое поведение агента,
+организовать материалы и проверить результат. Используй его при создании, изменении и ревью скиллов.
+
 ## Разработка репозитория
 
-- [Разработка скиллов](docs/skill-development.md) — как выбрать структуру и направить агента к нужным документам по задаче.
-- [Разработка стайлгайдов](docs/styleguide-development.md) — как формулировать правила, выбирать примеры и описывать проверки.
-- [Сопровождение React Reference](docs/react-reference-development.md) — где менять правила, как обновлять демо и фиксировать расхождения.
+Перед любой задачей агент должен прочитать локальный [skill-authoring](skills/skill-authoring/SKILL.md)
+и соблюдать [инструкции проекта](AGENTS.md).
 
 ### Проверка поставки
 
