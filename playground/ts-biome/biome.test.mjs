@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
 import test from 'node:test'
@@ -106,10 +106,16 @@ test('различает let и счётчик, проверяет имена и
 })
 
 test('примеры TypeScript из ts-styleguide проходят biome check без исправлений', t => {
-  const guide = readFileSync(new URL('../../skills/ts-styleguide/SKILL.md', import.meta.url), 'utf8')
-  const examples = [...guide.matchAll(/^```ts\n([\s\S]*?)^```$/gm)]
-  assert.ok(examples.length > 0, 'В ts-styleguide не найдены примеры TypeScript')
-  const files = Object.fromEntries(examples.map(([, code], index) => [`example-${index}.ts`, code]))
+  const root = fileURLToPath(new URL('../../skills/ts-styleguide/', import.meta.url))
+  const files = {}
+  for (const path of readdirSync(root, { recursive: true })) {
+    if (!path.endsWith('.md')) continue
+    const markdown = readFileSync(join(root, path), 'utf8')
+    const examples = markdown.matchAll(/^```ts\r?\n([\s\S]*?)^```\r?$/gm)
+    let index = 0
+    for (const [, code] of examples) files[`${path.slice(0, -3)}-${++index}.ts`] = code
+  }
+  assert.ok(Object.keys(files).length > 0, 'В ts-styleguide не найдены примеры TypeScript')
   assert.deepEqual(errors(consumer(t, files), 'check'), [])
 })
 

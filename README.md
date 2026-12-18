@@ -3,8 +3,9 @@
 Скилы для ИИ-агентов с правилами написания кода и разработки приложений. Они закрепляют единые соглашения, помогают
 выбирать решения и проверять результат.
 
-Стайлгайды языка и разметки можно использовать в разных проектах. Для разработки клиентских React SPA выбирай
-`react-reference`, для Next.js App Router и SSR — `nextjs-reference`.
+Стайлгайды языка и разметки можно использовать в разных проектах. Для клиентских React SPA выбирай
+`react-development`, для Next.js App Router и SSR — `nextjs-reference`. Прежний `react-reference`
+с демонстрационным приложением доступен отдельно.
 
 ## Скилы
 
@@ -15,6 +16,7 @@
 | [tsx-styleguide](#tsx-styleguide) | Написание и ревью React-компонентов в TSX |
 | [postcss-styleguide](#postcss-styleguide) | Написание и ревью CSS и CSS Modules |
 | [html-styleguide](#html-styleguide) | Написание и ревью HTML |
+| [react-development](#react-development) | Разработка и ревью клиентских React SPA на TypeScript по правилам команды |
 | [react-reference](#react-reference) | Разработка клиентских React SPA на TypeScript и демонстрационное приложение |
 | [nextjs-reference](#nextjs-reference) | Разработка Next.js App Router с SSR |
 | [skill-authoring](#skill-authoring) | Создание, изменение и ревью скиллов |
@@ -128,6 +130,31 @@ npx skills add gromlab-ru/js-reference --skill postcss-styleguide
 
 ```bash
 npx skills add gromlab-ru/js-reference --skill html-styleguide
+```
+
+## react-development
+
+[Разработка клиентских приложений на React](skills/react-development/SKILL.md) — самостоятельный скилл
+для браузерных SPA. Помогает выбрать владельца изменения, связать экран с доменными операциями
+и проверить поведение приложения. Примеры: [добавить экран](skills/react-development/playbooks/add-screen.md),
+[обновить список после сохранения](skills/react-development/playbooks/edit-record.md),
+[защитить маршрут](skills/react-development/playbooks/protect-route.md).
+
+`react-reference` не требуется. Выбирай один из двух скиллов для работы над приложением:
+их области применения пересекаются.
+
+### Установка с зависимостями
+
+Для кода нужны `ts-styleguide`, `tsx-styleguide`, `jsdoc-styleguide`, `postcss-styleguide` и `html-styleguide`
+по типу файла. Для архитектурных границ используй `unit-architecture`, для создания TSX — `template-generation`,
+для REST-клиента — `rest-api-codegen-ru`, для SVG-спрайтов — `svg-sprites-ru`.
+
+```bash
+npx skills add gromlab-ru/js-reference --skill react-development ts-styleguide jsdoc-styleguide tsx-styleguide postcss-styleguide html-styleguide
+npx skills add gromlab-ru/unit-architecture --skill unit-architecture
+npx skills add gromlab-ru/template-file-generator --skill template-generation
+npx skills add gromlab-ru/rest-api-codegen --skill rest-api-codegen-ru
+npx skills add gromlab-ru/svg-sprites --skill svg-sprites-ru
 ```
 
 ## react-reference
