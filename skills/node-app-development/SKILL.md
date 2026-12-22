@@ -35,6 +35,7 @@ description: >-
 ### Организация проекта
 
 - [Структура проекта](references/project-structure.md) — `apps/` и `packages/` в Single-package и Workspaces, точки входа и самостоятельная поставка.
+- [Организация исходного кода](references/code-organization.md) — выбор владельца внутри `src/`, колокация, декомпозиция, именование и зависимости.
 
 ### Профиль ядра
 

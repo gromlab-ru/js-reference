@@ -29,23 +29,22 @@ Standalone — способ поставки.
 pnpm Workspaces, Turborepo и окружений запуска описаны в стандарте монорепозитория.
 Менеджер пакетов определяет корень монорепозитория, среду исполнения — конкретное приложение.
 
-## Профили инфраструктуры — на согласование
+## Профили инфраструктуры
 
 [Архитектура инфраструктуры](../skills/node-app-development/references/architecture/infrastructure.md)
 описывает границы ответственности. Профиль инфраструктуры описывает реализацию общей возможности:
 стек, подключение, использование и освобождение ресурсов. Например, CLI и сервер могут использовать
 один профиль БД, хотя у первого соединение нужно на время команды, а у второго — на время работы сервера.
 
-Состав определён, первая редакция всех семи профилей готова. Отметка означает, что содержание
-профиля согласовано. Вопросы для разбора по порядку:
+Все семь профилей заполнены. Рядом со ссылками сохранены заметки для дальнейшего уточнения.
 
-- [ ] [Database](../skills/node-app-development/references/profiles/infrastructure/database.md) — достаточно ли описания миграций и транзакций? Нужны ли отдельные примеры пакетной записи для каждого диалекта?
-- [ ] [Logging](../skills/node-app-development/references/profiles/infrastructure/logging.md) — достаточно ли прямого подключения Pino или нужен общий адаптер к логгеру NestJS?
-- [ ] [Configuration](../skills/node-app-development/references/profiles/infrastructure/configuration.md) — где достаточно схемы Zod и провайдера значений, а где нужен `@nestjs/config`?
-- [ ] [Cache](../skills/node-app-development/references/profiles/infrastructure/cache.md) — согласовать `lru-cache` и клиент Redis для Node.js и Bun.
-- [ ] [Queue](../skills/node-app-development/references/profiles/infrastructure/queue/INDEX.md) — три типа: In-Memory, Embedded Persistent и External. Разобрать выбор стека для очередей данных, асинхронных и отложенных задач без руководств по API библиотек.
-- [ ] [Storage](../skills/node-app-development/references/profiles/infrastructure/storage.md) — для S3 в Node.js и общего адаптера обеих сред выбран `minio`, для Bun — встроенный `Bun.S3Client` с явным адресом хранилища.
-- [ ] [External API](../skills/node-app-development/references/profiles/infrastructure/external-api.md) — согласовать границу между адаптером Core и готовым SDK, не дублируя скилл `rest-api-codegen-ru`.
+- [x] [Database](../skills/node-app-development/references/profiles/infrastructure/database.md) — достаточно ли описания миграций и транзакций? Нужны ли отдельные примеры пакетной записи для каждого диалекта?
+- [x] [Logging](../skills/node-app-development/references/profiles/infrastructure/logging.md) — достаточно ли прямого подключения Pino или нужен общий адаптер к логгеру NestJS?
+- [x] [Configuration](../skills/node-app-development/references/profiles/infrastructure/configuration.md) — где достаточно схемы Zod и провайдера значений, а где нужен `@nestjs/config`?
+- [x] [Cache](../skills/node-app-development/references/profiles/infrastructure/cache.md) — согласовать `lru-cache` и клиент Redis для Node.js и Bun.
+- [x] [Queue](../skills/node-app-development/references/profiles/infrastructure/queue/INDEX.md) — три типа: In-Memory, Embedded Persistent и External. Разобрать выбор стека для очередей данных, асинхронных и отложенных задач без руководств по API библиотек.
+- [x] [Storage](../skills/node-app-development/references/profiles/infrastructure/storage.md) — для S3 в Node.js и общего адаптера обеих сред выбран `minio`, для Bun — встроенный `Bun.S3Client` с явным адресом хранилища.
+- [x] [External API](../skills/node-app-development/references/profiles/infrastructure/external-api.md) — согласовать границу между адаптером Core и готовым SDK, не дублируя скилл `rest-api-codegen-ru`.
 
 ## Комбинируемые профили приложений
 
@@ -64,9 +63,8 @@ pnpm Workspaces, Turborepo и окружений запуска описаны �
 
 ## Заметки для продолжения работы
 
-Сначала разбираем профили инфраструктуры, начиная с **Database**. Профили приложений пока
-не пишем. При возвращении к ним начнём с **CLI**.
-Профили разбираем с пользователем по одному, в порядке списка. Отметку ставим после согласования.
+Следующий этап — профили приложений, начиная с **CLI**. Разбираем их с пользователем
+по одному, в порядке списка. Отметку ставим после согласования.
 Каталог `skills/node-app-development/references/profiles/application/` появится с первым профилем.
 Рабочий список не входит в поставку скилла.
 
