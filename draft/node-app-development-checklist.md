@@ -41,7 +41,7 @@ pnpm Workspaces, Turborepo и окружений запуска описаны �
 - [x] [Database](../skills/node-app-development/references/profiles/infrastructure/database.md) — достаточно ли описания миграций и транзакций? Нужны ли отдельные примеры пакетной записи для каждого диалекта?
 - [x] [Logging](../skills/node-app-development/references/profiles/infrastructure/logging.md) — достаточно ли прямого подключения Pino или нужен общий адаптер к логгеру NestJS?
 - [x] [Execution Context](../skills/node-app-development/references/profiles/infrastructure/execution-context.md) — используем `AsyncLocalStorage` напрямую. Каждая попытка обработки задания получает свой `operationId`, а `jobId` связывает попытки.
-- [ ] [Date & Time](../skills/node-app-development/references/profiles/infrastructure/date-time.md) — выбрали Luxon для календарных вычислений и часовых поясов. Текст на согласование.
+- [x] [Date & Time](../skills/node-app-development/references/profiles/infrastructure/date-time.md) — Luxon для календарных вычислений и часовых поясов.
 - [x] [Configuration](../skills/node-app-development/references/profiles/infrastructure/configuration.md) — где достаточно схемы Zod и провайдера значений, а где нужен `@nestjs/config`?
 - [x] [Cache](../skills/node-app-development/references/profiles/infrastructure/cache.md) — согласовать `lru-cache` и клиент Redis для Node.js и Bun.
 - [x] [Queue](../skills/node-app-development/references/profiles/infrastructure/queue/INDEX.md) — три типа: In-Memory, Embedded Persistent и External. Разобрать выбор стека для очередей данных, асинхронных и отложенных задач без руководств по API библиотек.
@@ -52,9 +52,9 @@ pnpm Workspaces, Turborepo и окружений запуска описаны �
 
 - [ ] [CLI — консольное приложение](../skills/node-app-development/references/profiles/application/cli/INDEX.md), включая [экранный режим TUI](../skills/node-app-development/references/profiles/application/cli/tui.md) — на согласование
 - [x] [Server](../skills/node-app-development/references/profiles/application/server/INDEX.md) — серверное приложение на NestJS с HTTP и без него
-- [ ] [Worker — обработчик фоновых заданий](../skills/node-app-development/references/profiles/application/worker/INDEX.md) — на согласование
-- [ ] [Scheduler — планировщик задач](../skills/node-app-development/references/profiles/application/scheduler/INDEX.md) — на согласование
-- [ ] Daemon — автономная служба
+- [x] [Worker — обработчик фоновых заданий](../skills/node-app-development/references/profiles/application/worker/INDEX.md)
+- [x] [Scheduler — планировщик задач](../skills/node-app-development/references/profiles/application/scheduler/INDEX.md)
+- [ ] **Daemon — автономная служба. Продолжить с этого профиля.**
 - [ ] Bot — бот для мессенджера
 - [ ] Data Processing — обработка данных
 - [ ] Computing — вычислительное приложение
@@ -127,7 +127,6 @@ pnpm Workspaces, Turborepo и окружений запуска описаны �
 
 ### Что обсуждали по профилям приложений
 
-Тексты Worker, Scheduler и Date & Time подготовлены. Следующий профиль для обсуждения — Daemon.
 Предложения по ещё не описанным профилям не считаются утверждённым стеком.
 
 | Профиль | С чего продолжить |
