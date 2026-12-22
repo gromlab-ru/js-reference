@@ -38,12 +38,9 @@ description: >-
 - [Структура проекта](references/project-structure.md) — `apps/` и `packages/` в Single-package и Workspaces, точки входа и самостоятельная поставка.
 - [Организация исходного кода](references/code-organization.md) — выбор владельца внутри `src/`, колокация, декомпозиция, именование и зависимости.
 
-### Профиль ядра
+### Профили ядра и контрактов
 
 - [Core на NestJS](references/profiles/core.md) — модули, провайдеры, внедрение зависимостей и жизненный цикл контекста.
-
-### Профиль контрактов
-
 - [Contracts на TypeScript и Zod](references/profiles/contracts.md) — интерфейсы операций, типы из схем и проверка данных при обмене.
 
 ### Профили сред исполнения
