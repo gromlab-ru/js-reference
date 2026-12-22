@@ -3,14 +3,21 @@
 ## Архитектура приложений
 
 [Архитектура](../skills/node-app-development/references/architecture/overview.md) описывает
-приложения и общий [Core проекта](../skills/node-app-development/references/architecture/core.md).
+приложения, [Core](../skills/node-app-development/references/architecture/core.md)
+и [Contracts](../skills/node-app-development/references/architecture/contracts.md).
 [Структура проекта](../skills/node-app-development/references/project-structure.md) едина для
-Single-package и Workspaces: `apps/<имя>/src/` и `packages/core/src/`. Standalone — способ поставки.
+Single-package и Workspaces: `apps/<имя>/src/`, `packages/core/src/` и `packages/contracts/src/`.
+Standalone — способ поставки.
 
 ## Профиль ядра
 
 - [Профиль Core](../skills/node-app-development/references/profiles/core.md) — единая реализация
   на NestJS. Это не профиль приложения. Технологии интерфейса выбираем независимо.
+
+## Профиль контрактов
+
+- [Contracts](../skills/node-app-development/references/profiles/contracts.md) — публичные
+  контракты ядра и общие форматы обмена, типы TypeScript и схемы Zod.
 
 ## Среды разработки
 
