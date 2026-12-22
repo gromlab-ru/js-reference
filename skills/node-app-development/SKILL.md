@@ -4,8 +4,9 @@ description: >-
   Основной стандарт команды для разработки приложений на TypeScript
   под Node.js и Bun. Используй при создании, изменении, расширении,
   рефакторинге и архитектурном ревью приложений, включая CLI с экранным режимом
-  TUI и без него, Desktop, REST API, сетевые серверы, ботов, воркеры, планировщики,
-  фоновые службы, системы обработки данных и вычислительные приложения.
+  TUI и без него, Desktop, серверы на NestJS с REST API, SSE, WebSocket, TCP или UDP,
+  ботов, воркеры, планировщики, фоновые службы, системы обработки данных
+  и вычислительные приложения.
   Применяй также при добавлении отдельных функций, организации
   предметной логики, типов и контрактов, выборе технологического стека,
   подключении баз данных, очередей, кэша, хранилищ, внешних API
@@ -53,6 +54,7 @@ description: >-
 ### Профили приложений
 
 - [CLI](references/profiles/application/cli/INDEX.md) — Bun по умолчанию, команды Gunshi, диалоги Clack, экраны OpenTUI с SolidJS и поставка под Node.js.
+- [Server](references/profiles/application/server/INDEX.md) — сервер на NestJS с HTTP и без него, сочетание интерфейсов, обработка команд и жизненный цикл на Node.js и Bun.
 
 ### Профили инфраструктуры
 
@@ -60,7 +62,8 @@ description: >-
 база может хранить статус, очередь — передавать задание, а хранилище — содержать готовый файл.
 
 - [Database](references/profiles/infrastructure/database.md) — PostgreSQL, SQLite, Drizzle, миграции и транзакции.
-- [Logging](references/profiles/infrastructure/logging.md) — Pino, контекст операции и защита чувствительных данных.
+- [Logging](references/profiles/infrastructure/logging.md) — Pino, уровни журнала и защита чувствительных данных.
+- [Execution Context](references/profiles/infrastructure/execution-context.md) — асинхронный контекст операции и связь между запросами, заданиями и попытками их выполнения.
 - [Configuration](references/profiles/infrastructure/configuration.md) — проверка настроек через Zod и передача через DI.
 - [Cache](references/profiles/infrastructure/cache.md) — кэш процесса и Redis, ключи, срок жизни и инвалидация.
 - [Queue](references/profiles/infrastructure/queue/INDEX.md) — выбор между памятью процесса, SQLite и BullMQ с Redis для асинхронных, отложенных и фоновых задач.

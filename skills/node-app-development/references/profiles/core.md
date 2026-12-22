@@ -60,7 +60,8 @@ export class ReportsModule {}
 export class GameServerModule {}
 ```
 
-`NestFactory.create(GameServerModule)` создаёт приложение вместе с импортированными модулями.
+`NestFactory.create(GameServerModule, httpAdapter)` создаёт приложение вместе с импортированными
+модулями. Выбор HTTP-адаптера и запуск игрового порта описаны в профиле [Server](application/server/INDEX.md).
 Оба обработчика получают один экземпляр `WorldService`, если он зарегистрирован и экспортирован
 в `WorldModule` с областью видимости по умолчанию. Повторная регистрация класса в каждом
 адаптере или второй вызов фабрики для Core могут создать независимые экземпляры мира.
