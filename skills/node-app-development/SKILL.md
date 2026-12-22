@@ -1,30 +1,48 @@
 ---
 name: node-app-development
 description: >-
-  Проектирование приложений на TypeScript для Node.js и Bun. Используй, когда нужно
-  отделить предметную логику Core на NestJS от CLI, REST API, сетевого сервера или
-  других интерфейсов, определить владельца состояния, границы процессов, способ связи
-  и место нативных вычислений на Rust.
+  Проектирование и разработка приложений на TypeScript для Node.js и Bun. Используй
+  для разделения приложений и общего Core, организации исходников в одном пакете
+  или монорепозитории, реализации ядра на NestJS, выбора владельца состояния
+  и подключения нативных вычислений. Профили инфраструктуры охватывают БД,
+  логирование, конфигурацию, кэш, очереди, файлы и внешние API.
 ---
 
 # Разработка приложений на Node.js и Bun
 
-Приложение связывает интерфейсы с прикладными операциями Core. Один процесс может
-обслуживать несколько интерфейсов, а одно приложение — выполнять часть операций локально
-и обращаться за другими к сервису.
+Проект объединяет приложения и общее прикладное ядро — Core. Архитектура описывает,
+кто принимает решения и выполняет операции. Структура проекта показывает, где лежат
+исходники. Профили определяют технологии и способ их совместного использования.
 
 ## Карта скилла
 
 ### Архитектура
 
-- [Обзор](references/architecture/overview.md) — границы ответственности и сочетание профилей в одном приложении.
-- [Приложение](references/architecture/application.md) — точки входа, обработчики и контракт операций.
-- [Core](references/architecture/core.md) — предметные модули NestJS, общая реализация и владение состоянием.
-- [Транспорт](references/architecture/transport.md) — прямой вызов, REST и каналы для потоков данных.
-- [Модели развёртывания](references/architecture/deployment-models.md) — Embedded, Local и Remote, размещение REST API и организация исходников.
-- [Нативные модули](references/architecture/native-modules.md) — когда и как передать вычисления из TypeScript в Rust.
+- [Обзор](references/architecture/overview.md) — отношения приложений и ядра проекта.
+- [Приложение](references/architecture/application.md) — запуск, сочетание интерфейсов и вызов операций другого приложения.
+- [Core](references/architecture/core.md) — предметные модули, публичные операции и владение актуальным состоянием.
+- [Инфраструктура](references/architecture/infrastructure.md) — доступ к ресурсам, данные и время жизни подключений.
+- [Нативные модули](references/architecture/native-modules.md) — границы вычислений, обмен данными и стоимость вызова.
 
-### Среды разработки
+### Организация проекта
 
-- [Node.js](references/profiles/environment/nodejs.md) — сборка ESM, драйверы и запуск приложения.
-- [Bun](references/profiles/environment/bun.md) — исполнение TypeScript, драйверы и сборка бинарников.
+- [Структура проекта](references/project-structure.md) — `apps/` и `packages/` в Single-package и Workspaces, точки входа и самостоятельная поставка.
+
+### Профили ядра и среды исполнения
+
+- [Core на NestJS](references/profiles/core.md) — модули, провайдеры, внедрение зависимостей и жизненный цикл контекста.
+- [Среда Node.js](references/profiles/environment/nodejs.md) — сборка ESM, драйверы и запуск приложения.
+- [Среда Bun](references/profiles/environment/bun.md) — исполнение TypeScript, драйверы и сборка бинарников.
+
+### Профили инфраструктуры
+
+Профили сочетаются по потребностям конкретной операции. Например, при экспорте отчёта
+база может хранить статус, очередь — передавать задание, а хранилище — содержать готовый файл.
+
+- [Database](references/profiles/infrastructure/database.md) — PostgreSQL, SQLite, Drizzle, миграции и транзакции.
+- [Logging](references/profiles/infrastructure/logging.md) — Pino, контекст операции и защита чувствительных данных.
+- [Configuration](references/profiles/infrastructure/configuration.md) — проверка настроек через Zod и передача через DI.
+- [Cache](references/profiles/infrastructure/cache.md) — кэш процесса и Redis, ключи, срок жизни и инвалидация.
+- [Queue](references/profiles/infrastructure/queue/INDEX.md) — выбор между памятью процесса, SQLite и BullMQ с Redis для асинхронных, отложенных и фоновых задач.
+- [Storage](references/profiles/infrastructure/storage.md) — локальные файлы, S3 и публикация результатов.
+- [External API](references/profiles/infrastructure/external-api.md) — SDK, полномочия, ошибки и повторные запросы.
