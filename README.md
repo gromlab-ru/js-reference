@@ -19,7 +19,6 @@
 | [react-development](#react-development) | Разработка и ревью клиентских React SPA на TypeScript по правилам команды |
 | [react-reference](#react-reference) | Разработка клиентских React SPA на TypeScript и демонстрационное приложение |
 | [nextjs-reference](#nextjs-reference) | Разработка Next.js App Router с SSR |
-| [skill-authoring](#skill-authoring) | Создание, изменение и ревью скиллов |
 
 В зависимостях перечислены другие скилы. Команды установки включают сам скил и все его зависимости.
 
@@ -226,15 +225,11 @@ npx skills add gromlab-ru/rest-api-codegen --skill rest-api-codegen-ru
 npx skills add gromlab-ru/svg-sprites --skill svg-sprites-ru
 ```
 
-## skill-authoring
-
-[Стандарт разработки скиллов](skills/skill-authoring/SKILL.md) помогает определить ожидаемое поведение агента,
-организовать материалы и проверить результат. Используй его при создании, изменении и ревью скиллов.
-
 ## Разработка репозитория
 
-Перед любой задачей агент должен прочитать локальный [skill-authoring](skills/skill-authoring/SKILL.md)
-и соблюдать [инструкции проекта](AGENTS.md).
+При работе в репозитории следуй [инструкциям проекта](AGENTS.md).
+Для создания, изменения и ревью скиллов используй [руководство `skill-authoring`](docs/skill-authoring/README.md).
+Это документация проекта, а не устанавливаемый скилл.
 
 ### Проверка поставки
 
