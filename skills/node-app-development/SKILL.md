@@ -44,5 +44,5 @@ description: >-
 - [Configuration](references/profiles/infrastructure/configuration.md) — проверка настроек через Zod и передача через DI.
 - [Cache](references/profiles/infrastructure/cache.md) — кэш процесса и Redis, ключи, срок жизни и инвалидация.
 - [Queue](references/profiles/infrastructure/queue/INDEX.md) — выбор между памятью процесса, SQLite и BullMQ с Redis для асинхронных, отложенных и фоновых задач.
-- [Storage](references/profiles/infrastructure/storage.md) — локальные файлы, S3 и публикация результатов.
+- [Storage](references/profiles/infrastructure/storage.md) — локальные файлы, выбор между MinIO SDK и `Bun.S3Client`, публикация результатов в S3.
 - [External API](references/profiles/infrastructure/external-api.md) — SDK, полномочия, ошибки и повторные запросы.

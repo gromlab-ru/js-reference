@@ -37,7 +37,7 @@ pnpm Workspaces, Turborepo и окружений запуска описаны �
 - [ ] [Configuration](../skills/node-app-development/references/profiles/infrastructure/configuration.md) — где достаточно схемы Zod и провайдера значений, а где нужен `@nestjs/config`?
 - [ ] [Cache](../skills/node-app-development/references/profiles/infrastructure/cache.md) — согласовать `lru-cache` и клиент Redis для Node.js и Bun.
 - [ ] [Queue](../skills/node-app-development/references/profiles/infrastructure/queue/INDEX.md) — три типа: In-Memory, Embedded Persistent и External. Разобрать выбор стека для очередей данных, асинхронных и отложенных задач без руководств по API библиотек.
-- [ ] [Storage](../skills/node-app-development/references/profiles/infrastructure/storage.md) — достаточно ли общего клиента S3 для обеих сред или нужен отдельный вариант для Bun?
+- [ ] [Storage](../skills/node-app-development/references/profiles/infrastructure/storage.md) — для S3 в Node.js и общего адаптера обеих сред выбран `minio`, для Bun — встроенный `Bun.S3Client` с явным адресом хранилища.
 - [ ] [External API](../skills/node-app-development/references/profiles/infrastructure/external-api.md) — согласовать границу между адаптером Core и готовым SDK, не дублируя скилл `rest-api-codegen-ru`.
 
 ## Комбинируемые профили приложений
