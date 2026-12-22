@@ -8,9 +8,9 @@ description: >-
   ботов, воркеры, планировщики, фоновые службы, системы обработки данных
   и вычислительные приложения.
   Применяй также при добавлении отдельных функций, организации
-  предметной логики, типов и контрактов, выборе технологического стека,
-  подключении баз данных, очередей, кэша, хранилищ, внешних API
-  и нативных модулей. Используй независимо от размера приложения
+  предметной логики, типов и контрактов, работе с датами и часовыми поясами,
+  выборе технологического стека, подключении баз данных, очередей, кэша,
+  хранилищ, внешних API и нативных модулей. Используй независимо от размера приложения
   и наличия явного запроса на проектирование архитектуры.
   Не применяй только на основании использования Node.js или Bun
   как инструментов разработки, сборки или управления зависимостями.
@@ -52,6 +52,8 @@ description: >-
 
 - [CLI](references/profiles/application/cli/INDEX.md) — Bun по умолчанию, команды Gunshi, диалоги Clack, экраны OpenTUI с SolidJS и поставка под Node.js.
 - [Server](references/profiles/application/server/INDEX.md) — сервер на NestJS с HTTP и без него, сочетание интерфейсов, обработка команд и жизненный цикл на Node.js и Bun.
+- [Worker](references/profiles/application/worker/INDEX.md) — встроенный и самостоятельный исполнитель заданий, обработка в памяти, восстановление из SQLite, BullMQ и панель Bull Board.
+- [Scheduler](references/profiles/application/scheduler/INDEX.md) — локальные расписания NestJS, общие расписания BullMQ в Redis, пропущенные запуски и административный просмотр.
 
 ### Профили инфраструктуры
 
@@ -61,6 +63,7 @@ description: >-
 - [Database](references/profiles/infrastructure/database.md) — PostgreSQL, SQLite, Drizzle, миграции и транзакции.
 - [Logging](references/profiles/infrastructure/logging.md) — Pino, уровни журнала и защита чувствительных данных.
 - [Execution Context](references/profiles/infrastructure/execution-context.md) — асинхронный контекст операции и связь между запросами, заданиями и попытками их выполнения.
+- [Date & Time](references/profiles/infrastructure/date-time.md) — моменты времени, календарные даты, часовые пояса и границы периодов в Luxon.
 - [Configuration](references/profiles/infrastructure/configuration.md) — проверка настроек через Zod и передача через DI.
 - [Cache](references/profiles/infrastructure/cache.md) — кэш процесса и Redis, ключи, срок жизни и инвалидация.
 - [Queue](references/profiles/infrastructure/queue/INDEX.md) — выбор между памятью процесса, SQLite и BullMQ с Redis для асинхронных, отложенных и фоновых задач.

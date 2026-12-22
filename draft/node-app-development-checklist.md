@@ -40,7 +40,8 @@ pnpm Workspaces, Turborepo и окружений запуска описаны �
 
 - [x] [Database](../skills/node-app-development/references/profiles/infrastructure/database.md) — достаточно ли описания миграций и транзакций? Нужны ли отдельные примеры пакетной записи для каждого диалекта?
 - [x] [Logging](../skills/node-app-development/references/profiles/infrastructure/logging.md) — достаточно ли прямого подключения Pino или нужен общий адаптер к логгеру NestJS?
-- [ ] [Execution Context](../skills/node-app-development/references/profiles/infrastructure/execution-context.md) — выделен из обсуждения Server. Осталось согласовать интеграцию с NestJS: прямое использование `AsyncLocalStorage` или `nestjs-cls`.
+- [x] [Execution Context](../skills/node-app-development/references/profiles/infrastructure/execution-context.md) — используем `AsyncLocalStorage` напрямую. Каждая попытка обработки задания получает свой `operationId`, а `jobId` связывает попытки.
+- [ ] [Date & Time](../skills/node-app-development/references/profiles/infrastructure/date-time.md) — выбрали Luxon для календарных вычислений и часовых поясов. Текст на согласование.
 - [x] [Configuration](../skills/node-app-development/references/profiles/infrastructure/configuration.md) — где достаточно схемы Zod и провайдера значений, а где нужен `@nestjs/config`?
 - [x] [Cache](../skills/node-app-development/references/profiles/infrastructure/cache.md) — согласовать `lru-cache` и клиент Redis для Node.js и Bun.
 - [x] [Queue](../skills/node-app-development/references/profiles/infrastructure/queue/INDEX.md) — три типа: In-Memory, Embedded Persistent и External. Разобрать выбор стека для очередей данных, асинхронных и отложенных задач без руководств по API библиотек.
@@ -50,9 +51,9 @@ pnpm Workspaces, Turborepo и окружений запуска описаны �
 ## Комбинируемые профили приложений
 
 - [ ] [CLI — консольное приложение](../skills/node-app-development/references/profiles/application/cli/INDEX.md), включая [экранный режим TUI](../skills/node-app-development/references/profiles/application/cli/tui.md) — на согласование
-- [ ] Server — серверное приложение на NestJS, в работе
-- [ ] Worker — обработчик фоновых заданий
-- [ ] Scheduler — планировщик задач
+- [x] [Server](../skills/node-app-development/references/profiles/application/server/INDEX.md) — серверное приложение на NestJS с HTTP и без него
+- [ ] [Worker — обработчик фоновых заданий](../skills/node-app-development/references/profiles/application/worker/INDEX.md) — на согласование
+- [ ] [Scheduler — планировщик задач](../skills/node-app-development/references/profiles/application/scheduler/INDEX.md) — на согласование
 - [ ] Daemon — автономная служба
 - [ ] Bot — бот для мессенджера
 - [ ] Data Processing — обработка данных
@@ -61,11 +62,7 @@ pnpm Workspaces, Turborepo и окружений запуска описаны �
 
 ## Заметки для продолжения работы
 
-**После согласования [профиля Server](../skills/node-app-development/references/profiles/application/server/INDEX.md)**
-разобрать совместимость [ts-styleguide](../skills/ts-styleguide/SKILL.md) и
-[jsdoc-styleguide](../skills/jsdoc-styleguide/SKILL.md) с NestJS и устранить противоречия
-для всех приложений и Core: импорты и метаданные декораторов, жизненный цикл ресурсов,
-JSDoc для DI и реализаций контрактов, поддержка декораторов в Biome.
+- [x] [ts-styleguide](../skills/ts-styleguide/SKILL.md) и [jsdoc-styleguide](../skills/jsdoc-styleguide/SKILL.md) актуализированы с учётом использования NestJS в приложениях и Core.
 
 Отметку ставим после согласования. Каталог — `skills/node-app-development/references/profiles/application/`.
 Рабочий список не входит в поставку скилла.
@@ -115,9 +112,9 @@ JSDoc для DI и реализаций контрактов, поддержка
 - Асинхронный контекст — общий профиль инфраструктуры. В Server остаётся выбор момента,
   когда начинается обработка запроса или сообщения.
 
-### Server — что ещё обсудить
+### Server — исходные вопросы для обсуждения (архив)
 
-| Тема | Открытый вопрос |
+| Тема | Что обсуждали |
 | --- | --- |
 | Состав приложения | Как разместить корневой модуль, обработчики интерфейсов и общие провайдеры? Что входит в базовую инфраструктуру сервера, а что зависит от подключённых операций? |
 | Общий стек | Как подключить Pino к NestJS: адаптер `LoggerService` или `nestjs-pino`? Когда достаточно провайдера настроек с Zod, а когда нужен `@nestjs/config`? |
@@ -130,14 +127,14 @@ JSDoc для DI и реализаций контрактов, поддержка
 
 ### Что обсуждали по профилям приложений
 
-Это исходные наработки для разговора, а не готовые профили. Кроме уже выбранных решений,
-библиотеки и детали каждой темы ещё предстоит согласовать.
+Тексты Worker, Scheduler и Date & Time подготовлены. Следующий профиль для обсуждения — Daemon.
+Предложения по ещё не описанным профилям не считаются утверждённым стеком.
 
 | Профиль | С чего продолжить |
 | --- | --- |
 | CLI | Согласовать границы Command, Handler, View, Prompt и Formatter. Для экранного режима пока описана базовая модель Screen: размещение, навигация и границы сеанса. |
-| Worker | Встроенный и самостоятельный исполнитель, конкурентность обработки, отмена и восстановление заданий, завершение процесса. Выбор типа очереди и стека описывает профиль Queue. Воркер очереди и вычислительный поток — разные понятия. |
-| Scheduler | `@nestjs/schedule`, календарь, часовой пояс, пересечения и дубли запусков в нескольких репликах. |
+| Worker | Согласовали NestJS для самостоятельного исполнителя и использование ресурсов приложения для встроенного. Worker выполняет отдельные задания, Daemon поддерживает непрерывную работу службы. Для SQLite описаны резервирование и восстановление, для BullMQ — администрирование через Bull Board. |
+| Scheduler | Статические и динамические локальные расписания на NestJS, общие — BullMQ Job Schedulers в Redis. Для просмотра — Schedulers в Bull Board в режиме чтения. Планирование через PostgreSQL и системные планировщики не включаем. |
 | Daemon | Автономная служба без обязательного API или очереди: подписки, переподключение и освобождение ресурсов. Запуск по требованию, управление службой на разных ОС, остановка после простоя и восстановление после сбоя. |
 | Bot | Telegram (grammY), Discord (discord.js), webhook или long polling, события и состояние диалога. |
 | Data Processing | Потоки, асинхронные итераторы, пакетная загрузка и запись, возобновление после сбоя. |
