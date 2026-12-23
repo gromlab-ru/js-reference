@@ -5,8 +5,9 @@ description: >-
   под Node.js и Bun. Используй при создании, изменении, расширении,
   рефакторинге и архитектурном ревью приложений, включая CLI с экранным режимом
   TUI и без него, Desktop, серверы на NestJS с REST API, SSE, WebSocket, TCP или UDP,
-  ботов, воркеры, планировщики, фоновые службы, системы обработки данных
-  и вычислительные приложения.
+  ботов, воркеры, планировщики и фоновые службы. Применяй для потоковой и пакетной
+  обработки данных, высокопроизводительных вычислений (HPC), пулов потоков
+  и интеграции Rust через Node-API и napi-rs.
   Применяй также при добавлении отдельных функций, организации
   предметной логики, типов и контрактов, работе с датами и часовыми поясами,
   выборе технологического стека, подключении баз данных, очередей, кэша,
@@ -31,7 +32,7 @@ description: >-
 - [Core](references/architecture/core.md) — предметные модули, реализация операций и владение актуальным состоянием.
 - [Contracts](references/architecture/contracts.md) — публичные контракты Core, общие сообщения и граница между валидацией и предметными проверками.
 - [Инфраструктура](references/architecture/infrastructure.md) — доступ к ресурсам, данные и время жизни подключений.
-- [Нативные модули](references/architecture/native-modules.md) — границы вычислений, обмен данными и стоимость вызова.
+- [Нативные модули](references/architecture/native-modules.md) — граница между приложением, Core и нативной библиотекой.
 
 ### Организация проекта
 
@@ -55,6 +56,13 @@ description: >-
 - [Worker](references/profiles/application/worker/INDEX.md) — встроенный и самостоятельный исполнитель заданий, обработка в памяти, восстановление из SQLite, BullMQ и панель Bull Board.
 - [Scheduler](references/profiles/application/scheduler/INDEX.md) — локальные расписания NestJS, общие расписания BullMQ в Redis, пропущенные запуски и административный просмотр.
 
+### Профили обработки (Processing)
+
+[Где выполняется обработка](references/profiles/processing/execution.md) — выбор между текущим процессом, пулом потоков, дочерним процессом и самостоятельным приложением.
+
+- [Data Processing](references/profiles/processing/data-processing/INDEX.md) — потоки и пакеты данных, импорт, экспорт, аналитика и восстановление после сбоя.
+- [High-Performance Computing (HPC)](references/profiles/processing/high-performance-computing/INDEX.md) — организация вычислений, пулы потоков, обмен данными и оценка производительности.
+
 ### Профили инфраструктуры
 
 Профили сочетаются по потребностям конкретной операции. Например, при экспорте отчёта
@@ -69,3 +77,4 @@ description: >-
 - [Queue](references/profiles/infrastructure/queue/INDEX.md) — выбор между памятью процесса, SQLite и BullMQ с Redis для асинхронных, отложенных и фоновых задач.
 - [Storage](references/profiles/infrastructure/storage.md) — локальные файлы, выбор между MinIO SDK и `Bun.S3Client`, публикация результатов в S3.
 - [External API](references/profiles/infrastructure/external-api.md) — SDK, полномочия, ошибки и повторные запросы.
+- [Native Modules](references/profiles/infrastructure/native-modules/INDEX.md) — интеграция Rust через Node-API и napi-rs, владение памятью, сборка и поставка для Node.js и Bun.

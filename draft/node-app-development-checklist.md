@@ -47,6 +47,14 @@ pnpm Workspaces, Turborepo и окружений запуска описаны �
 - [x] [Queue](../skills/node-app-development/references/profiles/infrastructure/queue/INDEX.md) — три типа: In-Memory, Embedded Persistent и External. Разобрать выбор стека для очередей данных, асинхронных и отложенных задач без руководств по API библиотек.
 - [x] [Storage](../skills/node-app-development/references/profiles/infrastructure/storage.md) — для S3 в Node.js и общего адаптера обеих сред выбран `minio`, для Bun — встроенный `Bun.S3Client` с явным адресом хранилища.
 - [x] [External API](../skills/node-app-development/references/profiles/infrastructure/external-api.md) — согласовать границу между адаптером Core и готовым SDK, не дублируя скилл `rest-api-codegen-ru`.
+- [ ] [Native Modules](../skills/node-app-development/references/profiles/infrastructure/native-modules/INDEX.md) — Rust, Node-API, napi-rs, владение памятью, сборка и поставка. На согласование.
+
+## Профили обработки (Processing)
+
+[Место выполнения обработки](../skills/node-app-development/references/profiles/processing/execution.md) выбираем независимо от профиля: текущий процесс, пул потоков, дочерний процесс или самостоятельное приложение.
+
+- [ ] [Data Processing](../skills/node-app-development/references/profiles/processing/data-processing/INDEX.md) — потоки и пакеты данных, форматы, аналитика и восстановление. На согласование.
+- [ ] [High-Performance Computing (HPC)](../skills/node-app-development/references/profiles/processing/high-performance-computing/INDEX.md) — вычислительные потоки, пулы, память и производительность. На согласование.
 
 ## Комбинируемые профили приложений
 
@@ -54,17 +62,15 @@ pnpm Workspaces, Turborepo и окружений запуска описаны �
 - [x] [Server](../skills/node-app-development/references/profiles/application/server/INDEX.md) — серверное приложение на NestJS с HTTP и без него
 - [x] [Worker — обработчик фоновых заданий](../skills/node-app-development/references/profiles/application/worker/INDEX.md)
 - [x] [Scheduler — планировщик задач](../skills/node-app-development/references/profiles/application/scheduler/INDEX.md)
-- [ ] **Daemon — автономная служба. Продолжить с этого профиля.**
+- [ ] Daemon — автономная служба
 - [ ] Bot — бот для мессенджера
-- [ ] Data Processing — обработка данных
-- [ ] Computing — вычислительное приложение
 - [ ] Desktop — настольное приложение, разбираем последним после доработки смежных скиллов
 
 ## Заметки для продолжения работы
 
 - [x] [ts-styleguide](../skills/ts-styleguide/SKILL.md) и [jsdoc-styleguide](../skills/jsdoc-styleguide/SKILL.md) актуализированы с учётом использования NestJS в приложениях и Core.
 
-Отметку ставим после согласования. Каталог — `skills/node-app-development/references/profiles/application/`.
+Отметку ставим после согласования. Сейчас обсуждаем Processing и Native Modules, затем вернёмся к Daemon.
 Рабочий список не входит в поставку скилла.
 
 Сейчас пишем только предметную часть по [skill-authoring](../docs/skill-authoring/README.md).
@@ -81,8 +87,9 @@ pnpm Workspaces, Turborepo и окружений запуска описаны �
 **Граница профилей.** Среда описывает, чем собираем, запускаем и тестируем проект. В ней нет
 версий Node.js и привязки к фреймворку. Профиль приложения описывает, как устроена работа, какие
 библиотеки отвечают за неё, как связаны компоненты и чей жизненный цикл они разделяют.
-Профили можно сочетать: CLI + Data Processing, Server + Computing. БД, REST-клиент
-и логирование — общие возможности, а не самостоятельные типы приложений.
+Профили обработки описывают задачу внутри приложения: CLI + Data Processing, Server + HPC.
+Native Modules — общая возможность, а не обязательная часть HPC. БД, REST-клиент
+и логирование — тоже общие возможности, а не самостоятельные типы приложений.
 
 ### Что уже выбрали
 
@@ -136,8 +143,6 @@ pnpm Workspaces, Turborepo и окружений запуска описаны �
 | Scheduler | Статические и динамические локальные расписания на NestJS, общие — BullMQ Job Schedulers в Redis. Для просмотра — Schedulers в Bull Board в режиме чтения. Планирование через PostgreSQL и системные планировщики не включаем. |
 | Daemon | Автономная служба без обязательного API или очереди: подписки, переподключение и освобождение ресурсов. Запуск по требованию, управление службой на разных ОС, остановка после простоя и восстановление после сбоя. |
 | Bot | Telegram (grammY), Discord (discord.js), webhook или long polling, события и состояние диалога. |
-| Data Processing | Потоки, асинхронные итераторы, пакетная загрузка и запись, возобновление после сбоя. |
-| Computing | Worker Threads / Piscina, Workers в Bun, Rust через Node-API и napi-rs, Rayon, Tokio. Типизированные массивы, время жизни буферов и совместимость нативной сборки с целевой платформой. Синхронный вызов Rust всё равно занимает вызывающий поток. |
 | Desktop | Сравнить Electron (NestJS в main, preload, IPC, React) и Tauri (Rust, веб-интерфейс, возможный sidecar). Не зафиксирован единый фреймворк. |
 
 ### Наработки по производительности и хранению
